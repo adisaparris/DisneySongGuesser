@@ -197,7 +197,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 
 ### Phase 0: Scaffold & audio spike
 - [x] Create a Vite + React + TypeScript app with ESLint, Prettier and Vitest
-- [ ] Set `base` in `vite.config.ts` to `/<repo-name>/` and use HashRouter
+- [x] Set `base` in `vite.config.ts` to `/<repo-name>/` and use HashRouter
 - [ ] Add `deploy.yml`, which builds and deploys with `actions/deploy-pages` on every push to `main`
 - [ ] Add the `noindex` meta tag and `robots.txt`
 - [ ] Build a spike page with one hard-coded iTunes preview and buttons for 0.1, 0.5, 2, 8 and 15 s. Try the Web Audio approach and the `<audio>` fallback, and report whether CORS allows the first.

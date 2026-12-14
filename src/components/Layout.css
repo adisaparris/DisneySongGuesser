@@ -31,3 +31,8 @@
 .app-footer p {
   margin: 0;
 }
+
+.app-title a {
+  color: inherit;
+  text-decoration: none;
+}
