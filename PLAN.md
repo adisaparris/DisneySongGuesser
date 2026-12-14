@@ -210,7 +210,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 - **Done when:** `review.md` is short enough for Adisa to fix by hand in one sitting.
 
 ### Phase 2: Core round & Unlimited mode
-- [ ] Build the `ClipPlayer` module from the approach the spike proved
+- [x] Build the `ClipPlayer` module from the approach the spike proved
 - [ ] Build the round state machine: idle → playing → guessing → won or lost
 - [ ] Build the GuessBox with Fuse.js fuzzy autocomplete. Keyboard: Space plays, Enter guesses, S skips.
 - [ ] Add skipping, the chapter ladder, the result page, Next song, the shuffle bag and the streak
