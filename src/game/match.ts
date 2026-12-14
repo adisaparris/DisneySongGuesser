@@ -20,3 +20,13 @@ export function normalize(text: string): string {
     .trim()
     .replace(/^the /, '');
 }
+
+/** True when a guess names the song: its title or one of its aliases, after normalizing. */
+export function isCorrect(
+  guess: string,
+  answer: { title: string; aliases: readonly string[] },
+): boolean {
+  const g = normalize(guess);
+  if (!g) return false;
+  return [answer.title, ...answer.aliases].some((a) => normalize(a) === g);
+}
