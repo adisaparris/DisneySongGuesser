@@ -21,11 +21,8 @@ export const PREVIEW_LENGTH_S = 30;
 /** The Daily Song resets at midnight in this IANA timezone (US Central). */
 export const DAILY_TZ = 'America/Chicago';
 
-/**
- * Daily puzzle #1 falls on this date (YYYY-MM-DD in DAILY_TZ).
- * Placeholder until a launch date is chosen.
- */
-export const LAUNCH_DATE = '2027-01-01';
+/** Daily puzzle #1 falls on this date (YYYY-MM-DD in DAILY_TZ). */
+export const LAUNCH_DATE = '2026-12-14';
 
 /** Required on every page. */
 export const FOOTER_DISCLAIMER =

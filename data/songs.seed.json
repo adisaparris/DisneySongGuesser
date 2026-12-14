@@ -364,19 +364,6 @@
     "startOffset": 0
   },
   {
-    "id": "why-should-i-worry-1988",
-    "title": "Why Should I Worry?",
-    "aliases": [],
-    "movie": "Oliver & Company",
-    "movieAliases": [],
-    "year": 1988,
-    "category": "animated",
-    "tier": 3,
-    "searchHint": "Why Should I Worry? Billy Joel",
-    "itunesTrackId": null,
-    "startOffset": 0
-  },
-  {
     "id": "part-of-your-world-1989",
     "title": "Part of Your World",
     "aliases": [],
@@ -789,19 +776,6 @@
     "category": "animated",
     "tier": 2,
     "searchHint": "God Help the Outcasts Heidi Mollenhauer",
-    "itunesTrackId": null,
-    "startOffset": 0
-  },
-  {
-    "id": "hellfire-1996",
-    "title": "Hellfire",
-    "aliases": [],
-    "movie": "The Hunchback of Notre Dame",
-    "movieAliases": [],
-    "year": 1996,
-    "category": "animated",
-    "tier": 2,
-    "searchHint": "Hellfire Tony Jay",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -2132,19 +2106,6 @@
     "startOffset": 0
   },
   {
-    "id": "steal-the-show-2023",
-    "title": "Steal the Show",
-    "aliases": [],
-    "movie": "Elemental",
-    "movieAliases": [],
-    "year": 2023,
-    "category": "pixar",
-    "tier": 3,
-    "searchHint": "Steal the Show Lauv",
-    "itunesTrackId": null,
-    "startOffset": 0
-  },
-  {
     "id": "start-of-something-new-2006",
     "title": "Start of Something New",
     "aliases": [],
@@ -3094,19 +3055,6 @@
     "startOffset": 0
   },
   {
-    "id": "i-put-a-spell-on-you-1993",
-    "title": "I Put a Spell on You",
-    "aliases": [],
-    "movie": "Hocus Pocus",
-    "movieAliases": [],
-    "year": 1993,
-    "category": "live-stage",
-    "tier": 2,
-    "searchHint": "I Put a Spell on You Bette Midler",
-    "itunesTrackId": null,
-    "startOffset": 0
-  },
-  {
     "id": "hes-a-pirate-2003",
     "title": "He's a Pirate",
     "aliases": [],
@@ -3116,19 +3064,6 @@
     "category": "live-stage",
     "tier": 1,
     "searchHint": "He's a Pirate Klaus Badelt",
-    "itunesTrackId": null,
-    "startOffset": 0
-  },
-  {
-    "id": "dig-it-2003",
-    "title": "Dig It",
-    "aliases": [],
-    "movie": "Holes",
-    "movieAliases": [],
-    "year": 2003,
-    "category": "live-stage",
-    "tier": 3,
-    "searchHint": "Dig It D-Tent Boys",
     "itunesTrackId": null,
     "startOffset": 0
   },
