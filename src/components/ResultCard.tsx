@@ -104,7 +104,7 @@ export default function ResultCard({
           {playing ? 'Stop' : 'Play the preview'}
         </button>
         <a className="button" href={song.appleMusicUrl} target="_blank" rel="noopener noreferrer">
-          Open in Apple Music
+          Listen on Apple Music <span aria-hidden="true">↗</span>
           <span className="visually-hidden"> (opens in a new tab)</span>
         </a>
         {onNext && (

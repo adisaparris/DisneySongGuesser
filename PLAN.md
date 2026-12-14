@@ -240,7 +240,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 
 ### Phase 7: Storybook polish
 - [x] Parchment theme, fonts, chapter ribbon, page-turn transition, drop cap, gilt frame, ornaments
-- [ ] Footer disclaimer, Apple Music links, and a favicon and social-preview image (original art only)
+- [x] Footer disclaimer, Apple Music links, and a favicon and social-preview image (original art only)
 - [ ] Contrast pass and reduced-motion pass
 
 ### Phase 8: QA & soft launch

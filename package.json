@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "songs:resolve": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/resolve-songs.ts",
-    "songs:daily": "node scripts/build-daily.ts"
+    "songs:daily": "node scripts/build-daily.ts",
+    "art:render": "node scripts/render-art.ts"
   },
   "dependencies": {
     "@fontsource-variable/cinzel": "^5.3.1",

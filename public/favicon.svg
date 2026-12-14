@@ -1,5 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Placeholder mark: a four-point star on a parchment tile. Original art. -->
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="#f3e7cc" stroke="#9a7424" stroke-width="3"/>
-  <path d="M32 10 L37 27 L54 32 L37 37 L32 54 L27 37 L10 32 L27 27 Z" fill="#b08a2e"/>
+  <!-- AK Songbook mark: an open book under a four-point star, with a ribbon bookmark.
+       Original art. scripts/render-art.ts renders the PNG icons from this file. -->
+  <rect id="tile" x="0" y="0" width="64" height="64" rx="14" fill="#3a2816"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="11" fill="none" stroke="#c9a14a" stroke-width="1.5" opacity="0.75"/>
+  <path d="M32 6.5 L34.6 13.4 L41.5 16 L34.6 18.6 L32 25.5 L29.4 18.6 L22.5 16 L29.4 13.4 Z" fill="#d9b45a"/>
+  <path d="M30.6 52 L30.6 59 L32 57.4 L33.4 59 L33.4 52 Z" fill="#b8402c"/>
+  <path d="M32 52.5 C26 48.6 18.5 47.8 9.5 49.2 L9.5 28.2 C18.5 26.8 26 27.8 32 31.6 Z" fill="#f8f0dc"/>
+  <path d="M32 52.5 C38 48.6 45.5 47.8 54.5 49.2 L54.5 28.2 C45.5 26.8 38 27.8 32 31.6 Z" fill="#efe2c2"/>
+  <path d="M32 31.6 L32 52.5" stroke="#3a2816" stroke-width="1.2"/>
+  <path d="M14 33.2 C19.5 32.6 24.5 33.3 28.5 35.3 M14 38 C19.5 37.4 24.5 38.1 28.5 40.1 M14 42.8 C19.5 42.2 24.5 42.9 28.5 44.9
+           M50 33.2 C44.5 32.6 39.5 33.3 35.5 35.3 M50 38 C44.5 37.4 39.5 38.1 35.5 40.1 M50 42.8 C44.5 42.2 39.5 42.9 35.5 44.9"
+        fill="none" stroke="#a98a5a" stroke-width="1.1" stroke-linecap="round"/>
 </svg>

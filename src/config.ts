@@ -36,6 +36,6 @@ export const DAILY_MIN_GAP_DAYS = 120;
 /** `npm run songs:daily` schedules this many days past today. */
 export const DAILY_DAYS_AHEAD = 365;
 
-/** Required on every page. */
+/** Required on every page. The artwork comes from Apple too, so the credit names both. */
 export const FOOTER_DISCLAIMER =
-  'Fan-made game. Not affiliated with or endorsed by Disney. Song previews courtesy of Apple Music.';
+  'Fan-made game. Not affiliated with or endorsed by Disney. Song previews and artwork courtesy of Apple Music.';
