@@ -1,7 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import Layout from './components/Layout';
-import Home from './routes/Home';
 import NotFound from './routes/NotFound';
+import Unlimited from './routes/Unlimited';
 import SpikePage from './spike/SpikePage';
 
 /**
@@ -13,7 +13,7 @@ export default function App() {
     <HashRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<Home />} />
+          <Route index element={<Unlimited />} />
           <Route path="spike" element={<SpikePage />} />
           <Route path="*" element={<NotFound />} />
         </Route>

@@ -1,0 +1,94 @@
+.ribbon {
+  --playhead: 0;
+}
+
+.ribbon__steps {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.ribbon__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-1) 0;
+  border-bottom: 3px solid var(--color-rule);
+  color: var(--color-ink-soft);
+  line-height: 1.2;
+}
+
+.ribbon__numeral {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.ribbon__seconds {
+  font-size: 0.85rem;
+}
+
+.ribbon__step--current {
+  border-bottom-color: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.ribbon__step--current .ribbon__numeral {
+  color: var(--color-gold);
+}
+
+.ribbon__step--won {
+  border-bottom-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.ribbon__step--missed {
+  border-bottom-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.ribbon__step--skipped,
+.ribbon__step--free {
+  border-bottom-color: var(--color-ink-soft);
+}
+
+/* Locked steps stay full-strength ink-soft: fading them would fail AA contrast. */
+.ribbon__step--locked {
+  border-bottom-style: dotted;
+}
+
+.ribbon__track {
+  position: relative;
+  height: 0.5rem;
+  margin-top: var(--space-2);
+  border-radius: 999px;
+  background: var(--color-parchment-deep);
+  overflow: hidden;
+}
+
+.ribbon__unlocked {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--unlocked) * 100%);
+  background: linear-gradient(90deg, var(--color-gold-bright), var(--color-gold));
+  transition: width 200ms ease-out;
+}
+
+.ribbon__playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--playhead) * 100%);
+  width: 3px;
+  margin-left: -1px;
+  background: var(--color-ink);
+  opacity: 0;
+}
+
+.ribbon__track[data-playing='true'] .ribbon__playhead {
+  opacity: 1;
+}

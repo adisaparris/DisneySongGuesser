@@ -25,6 +25,8 @@ export type RoundState = {
   status: RoundStatus;
   /** 0-based index into LADDER: chapter I is 0. */
   chapter: number;
+  /** The chapter the round started on; earlier ones were unlocked for free. */
+  firstChapter: number;
   /** The last chapter this round can reach (Impossible mode stops early). */
   lastChapter: number;
   /** Wrong guesses and skips, oldest first. A winning guess isn't listed. */
@@ -49,10 +51,12 @@ function clamp(n: number, min: number, max: number): number {
 
 export function newRound(songId: string, options: RoundOptions = {}): RoundState {
   const lastChapter = clamp(options.lastChapter ?? LAST_CHAPTER, 0, LAST_CHAPTER);
+  const firstChapter = clamp(options.firstChapter ?? 0, 0, lastChapter);
   return {
     songId,
     status: 'idle',
-    chapter: clamp(options.firstChapter ?? 0, 0, lastChapter),
+    chapter: firstChapter,
+    firstChapter,
     lastChapter,
     attempts: [],
   };
@@ -121,7 +125,9 @@ export function isRoundState(value: unknown): value is RoundState {
     typeof r.status === 'string' &&
     STATUSES.includes(r.status) &&
     chapterOk(r.chapter) &&
+    chapterOk(r.firstChapter) &&
     chapterOk(r.lastChapter) &&
+    (r.firstChapter as number) <= (r.chapter as number) &&
     (r.chapter as number) <= (r.lastChapter as number) &&
     Array.isArray(r.attempts) &&
     r.attempts.every(

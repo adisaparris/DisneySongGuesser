@@ -1,0 +1,25 @@
+.attempts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attempts__item {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: 1px dashed var(--color-rule);
+}
+
+.attempts__mark {
+  width: 1.25em;
+  text-align: center;
+}
+
+.attempts__item--guess .attempts__mark {
+  color: var(--color-danger);
+}
+
+.attempts__item--skip {
+  color: var(--color-ink-soft);
+}

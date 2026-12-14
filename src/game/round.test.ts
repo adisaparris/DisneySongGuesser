@@ -21,7 +21,13 @@ const right: RoundEvent = { type: 'guess', text: 'Let It Go', correct: true };
 describe('round state machine', () => {
   it('starts idle on chapter I with a 0.1 s clip', () => {
     const r = newRound('let-it-go-2013');
-    expect(r).toMatchObject({ status: 'idle', chapter: 0, lastChapter: 4, attempts: [] });
+    expect(r).toMatchObject({
+      status: 'idle',
+      chapter: 0,
+      firstChapter: 0,
+      lastChapter: 4,
+      attempts: [],
+    });
     expect(clipSeconds(r)).toBe(0.1);
   });
 
@@ -85,6 +91,7 @@ describe('round state machine', () => {
 
   it('honours a later first chapter and an earlier last chapter', () => {
     const r = newRound('x', { firstChapter: 2, lastChapter: 2 });
+    expect(r.firstChapter).toBe(2);
     expect(clipSeconds(r)).toBe(2);
     expect(run(r, { type: 'skip' }).status).toBe('lost');
     expect(newRound('x', { firstChapter: 9, lastChapter: 9 })).toMatchObject({
