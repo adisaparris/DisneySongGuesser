@@ -260,6 +260,11 @@ export function senderName(challenge: Pick<Challenge, 'name'>): string {
   return challenge.name || 'Your friend';
 }
 
+/** "A challenge from Adisa", or "A challenge from a friend" without a name. */
+export function challengeTitle(challenge: Pick<Challenge, 'name'>): string {
+  return `A challenge from ${challenge.name || 'a friend'}`;
+}
+
 const at = (chapter: number) => formatSeconds(LADDER[chapter]);
 
 const subject = (mode: ChallengeMode) =>

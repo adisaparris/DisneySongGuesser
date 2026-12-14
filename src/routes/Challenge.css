@@ -1,0 +1,25 @@
+.challenge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.challenge__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-gold);
+}
+
+.challenge__intro {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.challenge__more {
+  margin: 0;
+}
+
+.challenge-problem h2 {
+  font-family: var(--font-display);
+}

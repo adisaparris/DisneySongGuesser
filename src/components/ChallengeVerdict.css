@@ -1,0 +1,31 @@
+.verdict {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-rule);
+  border-left: 0.35rem solid var(--color-gold);
+  border-radius: var(--radius);
+  background: var(--color-parchment-deep);
+}
+
+.verdict--you {
+  border-left-color: var(--color-success);
+}
+
+.verdict--them {
+  border-left-color: var(--color-danger);
+}
+
+.verdict__headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-ink);
+}
+
+.verdict__headline:focus {
+  outline: none;
+}
+
+.verdict__detail {
+  margin: var(--space-1) 0 0;
+  color: var(--color-ink-soft);
+}

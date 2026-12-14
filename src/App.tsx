@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import Layout from './components/Layout';
+import ChallengePage from './routes/Challenge';
 import Daily from './routes/Daily';
 import GuessTheMovie from './routes/GuessTheMovie';
 import NotFound from './routes/NotFound';
@@ -18,6 +19,7 @@ export default function App() {
           <Route index element={<Unlimited />} />
           <Route path="daily" element={<Daily />} />
           <Route path="movie" element={<GuessTheMovie />} />
+          <Route path="c/:code" element={<ChallengePage />} />
           <Route path="spike" element={<SpikePage />} />
           <Route path="*" element={<NotFound />} />
         </Route>

@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { LADDER } from '../config';
 import type { Song } from '../data/schema';
+import type { ChallengeMode } from '../game/challenge';
+import type { DateKey } from '../game/dates';
 import { chapterName, formatSeconds } from '../game/ladder';
 import type { AnswerKind } from '../game/match';
 import type { RoundState } from '../game/round';
 import AttemptList from './AttemptList';
+import ChallengeFriend from './ChallengeFriend';
 import './ResultCard.css';
 
 type Props = {
@@ -19,6 +22,10 @@ type Props = {
   onNext?: () => void;
   /** What the player was naming: it leads the reveal. */
   answer?: AnswerKind;
+  /** Offer "Challenge a friend" with this round. */
+  challenge?: { mode: ChallengeMode; date?: DateKey };
+  /** Move focus to the answer when the card appears (off when something above takes it). */
+  focusOnMount?: boolean;
 };
 
 /** The reveal: title, movie, year and artwork, the full preview, and a link to Apple Music. */
@@ -30,6 +37,8 @@ export default function ResultCard({
   onTogglePreview,
   onNext,
   answer = 'song',
+  challenge,
+  focusOnMount = true,
 }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [artFailed, setArtFailed] = useState(false);
@@ -37,8 +46,8 @@ export default function ResultCard({
 
   // The guess box has gone, so move focus to the answer for keyboard and screen-reader users.
   useEffect(() => {
-    headingRef.current?.focus();
-  }, []);
+    if (focusOnMount) headingRef.current?.focus();
+  }, [focusOnMount]);
 
   return (
     <section className="result" aria-labelledby="result-title">
@@ -83,6 +92,7 @@ export default function ResultCard({
           </button>
         )}
       </div>
+      {challenge && <ChallengeFriend round={round} mode={challenge.mode} date={challenge.date} />}
     </section>
   );
 }

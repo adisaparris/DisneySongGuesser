@@ -5,6 +5,7 @@ import {
   challengeFromRound,
   challengeIntro,
   challengeMessage,
+  challengeTitle,
   cleanName,
   compareResults,
   decodeChallenge,
@@ -264,6 +265,11 @@ describe('challenge wording', () => {
     expect(challengeMessage({ ...base, mode: 'daily', date: '2026-12-14' }, 'u')).toMatch(
       /^I got the Daily Song at/,
     );
+  });
+
+  it('titles the challenge with the sender’s name, or “a friend”', () => {
+    expect(challengeTitle({ name: 'Adisa' })).toBe('A challenge from Adisa');
+    expect(challengeTitle({})).toBe('A challenge from a friend');
   });
 
   it('introduces the challenge with the sender’s result', () => {

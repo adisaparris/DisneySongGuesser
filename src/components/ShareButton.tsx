@@ -12,11 +12,23 @@ function prefersShareSheet(): boolean {
   );
 }
 
+type Props = {
+  text: string;
+  /** The button's words. */
+  label?: string;
+  /** Names the text shown for copying by hand when sharing fails. */
+  textLabel?: string;
+};
+
 /**
- * Shares the day's result with the Web Share API or the clipboard. If both
- * fail, the text is shown so it can be copied by hand.
+ * Shares text (a result, a challenge link) with the Web Share API or the
+ * clipboard. If both fail, the text is shown so it can be copied by hand.
  */
-export default function ShareButton({ text }: { text: string }) {
+export default function ShareButton({
+  text,
+  label = 'Share your result',
+  textLabel = 'Your result',
+}: Props) {
   const [outcome, setOutcome] = useState<Outcome>('idle');
 
   async function share() {
@@ -40,7 +52,7 @@ export default function ShareButton({ text }: { text: string }) {
   return (
     <div className="share">
       <button type="button" className="button button--primary" onClick={() => void share()}>
-        Share your result
+        {label}
       </button>
       <p className="share__status" role="status">
         {outcome === 'copied' && 'Copied. Paste it wherever you like.'}
@@ -51,8 +63,8 @@ export default function ShareButton({ text }: { text: string }) {
           className="share__text"
           readOnly
           value={text}
-          rows={2}
-          aria-label="Your result"
+          rows={3}
+          aria-label={textLabel}
           onFocus={(e) => e.currentTarget.select()}
         />
       )}
