@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   alreadyGuessed,
   clipSeconds,
+  isFresh,
   isRoundState,
   newRound,
   roundReducer,
@@ -100,6 +101,17 @@ describe('round state machine', () => {
     });
   });
 
+  it('stores a start offset only when one is given', () => {
+    expect(newRound('x')).not.toHaveProperty('offset');
+    expect(newRound('x', { offset: 12.5 }).offset).toBe(12.5);
+  });
+
+  it('knows when nothing has happened yet', () => {
+    expect(isFresh(newRound('x'))).toBe(true);
+    expect(isFresh(run(newRound('x'), { type: 'play' }, { type: 'clipEnded' }))).toBe(false);
+    expect(isFresh(run(newRound('x'), { type: 'skip' }))).toBe(false);
+  });
+
   it('settles a restored round that was playing', () => {
     const r = run(newRound('x'), { type: 'play' });
     expect(settle(r).status).toBe('guessing');
@@ -115,5 +127,7 @@ describe('isRoundState', () => {
     expect(isRoundState({ ...newRound('x'), status: 'paused' })).toBe(false);
     expect(isRoundState({ ...newRound('x'), chapter: 7 })).toBe(false);
     expect(isRoundState({ ...newRound('x'), attempts: [{ kind: 'guess' }] })).toBe(false);
+    expect(isRoundState(newRound('x', { offset: 3 }))).toBe(true);
+    expect(isRoundState({ ...newRound('x'), offset: -1 })).toBe(false);
   });
 });
