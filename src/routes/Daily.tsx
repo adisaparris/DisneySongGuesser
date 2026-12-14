@@ -8,6 +8,7 @@ import { Link } from 'react-router';
 import ChallengeVerdict from '../components/ChallengeVerdict';
 import Countdown from '../components/Countdown';
 import DailyStats from '../components/DailyStats';
+import PageTurn from '../components/PageTurn';
 import ResultCard from '../components/ResultCard';
 import RoundStage from '../components/RoundStage';
 import ShareButton from '../components/ShareButton';
@@ -133,17 +134,19 @@ function DailyDay({ songs, schedule, challenge }: DayProps) {
     );
   }
   return (
-    <DailyGame
-      key={lookup.puzzle.date}
-      puzzle={lookup.puzzle}
-      songs={songs}
-      byId={byId}
-      suggest={suggest}
-      newDay={today !== lookup.puzzle.date}
-      onNewDay={goToToday}
-      onCountdownDone={refreshToday}
-      challenge={challenge?.date === lookup.puzzle.date ? challenge : undefined}
-    />
+    <PageTurn turnKey={lookup.puzzle.date}>
+      <DailyGame
+        key={lookup.puzzle.date}
+        puzzle={lookup.puzzle}
+        songs={songs}
+        byId={byId}
+        suggest={suggest}
+        newDay={today !== lookup.puzzle.date}
+        onNewDay={goToToday}
+        onCountdownDone={refreshToday}
+        challenge={challenge?.date === lookup.puzzle.date ? challenge : undefined}
+      />
+    </PageTurn>
   );
 }
 
@@ -225,7 +228,7 @@ function DailyGame({
   return (
     <div className="daily">
       <div className="daily__bar">
-        <h2 className="daily__title">Daily Song #{puzzle.number}</h2>
+        <h2 className="daily__title gilt page-heading">Daily Song #{puzzle.number}</h2>
         <p className="streak">
           Streak <strong>{currentStreak(state.stats, puzzle.number)}</strong>
           <span aria-hidden="true"> · </span>

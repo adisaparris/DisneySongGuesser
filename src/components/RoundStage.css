@@ -12,30 +12,51 @@
 }
 
 .round__chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  color: var(--color-gold);
+  text-align: center;
 }
 
+.round__chapter-name {
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+}
+
+.round__chapter-words {
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+/* The play button: a dark wax seal inside a gilt ring. */
 .play-button {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 6rem;
-  height: 6rem;
+  width: 6.25rem;
+  height: 6.25rem;
+  margin-top: var(--space-2);
   border: 2px solid var(--color-ink);
   border-radius: 50%;
-  background: var(--color-ink);
-  color: var(--color-parchment);
+  background: radial-gradient(circle at 35% 30%, #5a4128, var(--color-ink) 70%);
+  box-shadow:
+    0 0 0 3px var(--color-page),
+    0 0 0 5px var(--color-gold),
+    0 4px 10px rgb(58 40 22 / 0.3);
+  color: var(--color-page);
   cursor: pointer;
   line-height: 1.1;
   transition: transform 120ms ease-out;
 }
 
 .play-button:hover:not(:disabled) {
-  background: var(--color-ink-soft);
+  background: radial-gradient(circle at 35% 30%, #6d5034, var(--color-ink-soft) 70%);
+}
+
+.play-button:focus-visible {
+  outline-offset: 7px;
 }
 
 .play-button:active:not(:disabled) {

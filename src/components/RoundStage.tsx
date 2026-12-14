@@ -1,5 +1,5 @@
 import { clipPlayer } from '../audio/ClipPlayer';
-import { chapterName, formatSeconds, skipGain } from '../game/ladder';
+import { chapterName, formatSeconds, secondsInWords, skipGain } from '../game/ladder';
 import type { AnswerKind } from '../game/match';
 import { clipSeconds, type RoundState } from '../game/round';
 import type { Suggestion } from '../game/suggest';
@@ -46,7 +46,11 @@ export default function RoundStage({
     >
       <ChapterRibbon round={round} getElapsed={getElapsed} />
       <div className="round__stage">
-        <p className="round__chapter">{chapterName(round.chapter)}</p>
+        <p className="round__chapter">
+          <span className="round__chapter-name gilt">{chapterName(round.chapter)}</span>
+          <span className="visually-hidden">, </span>
+          <span className="round__chapter-words">{secondsInWords(clipSeconds(round))}</span>
+        </p>
         <button
           type="button"
           className="play-button"

@@ -20,8 +20,9 @@ type Props = {
 };
 
 /**
- * The chapter ladder: one step per chapter, labelled I–V, with a playhead
- * that sweeps along while a clip plays. Phase 7 gilds it.
+ * The chapter ladder: one step per chapter, labelled I–V, over a ribbon that
+ * gilds the chapters unlocked so far, with a playhead that sweeps along while
+ * a clip plays.
  */
 export default function ChapterRibbon({ round, getElapsed }: Props) {
   const marks = chapterMarks(round);

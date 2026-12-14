@@ -1,5 +1,11 @@
+/*
+ * The chapter ribbon: Roman numerals over a satin ribbon with swallowtail
+ * ends. The chapters unlocked so far are gilded, and a playhead sweeps along
+ * while a clip plays.
+ */
 .ribbon {
   --playhead: 0;
+  --notch: 0.7rem;
 }
 
 .ribbon__steps {
@@ -17,28 +23,39 @@
   flex-direction: column;
   align-items: center;
   padding: var(--space-1) 0;
-  border-bottom: 3px solid var(--color-rule);
+  border-bottom: 2px solid transparent;
   color: var(--color-ink-soft);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .ribbon__numeral {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.35rem;
+  font-weight: 700;
 }
 
 .ribbon__seconds {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  font-variant-numeric: lining-nums;
 }
 
+/* The chapter in play: its numeral in gold leaf (large and bold, so 3:1 is enough). */
 .ribbon__step--current {
   border-bottom-color: var(--color-gold);
   color: var(--color-ink);
 }
 
 .ribbon__step--current .ribbon__numeral {
-  color: var(--color-gold);
+  color: var(--color-gold-deep);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .ribbon__step--current .ribbon__numeral {
+    background: var(--gilt);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .ribbon__step--won {
@@ -58,34 +75,74 @@
 
 /* Locked steps stay full-strength ink-soft: fading them would fail AA contrast. */
 .ribbon__step--locked {
-  border-bottom-style: dotted;
+  border-bottom: 2px dotted var(--color-rule);
 }
 
 .ribbon__track {
   position: relative;
-  height: 0.5rem;
+  height: 1.1rem;
   margin-top: var(--space-2);
-  border-radius: 999px;
-  background: var(--color-parchment-deep);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.4), transparent 45%, rgb(58 40 22 / 0.12)),
+    var(--color-parchment-deep);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--notch)) 50%,
+    100% 100%,
+    0 100%,
+    var(--notch) 50%
+  );
   overflow: hidden;
+}
+
+/* Stitching along both edges, and a fold between chapters. */
+.ribbon__track::before,
+.ribbon__track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ribbon__track::before {
+  z-index: 2;
+  background:
+    repeating-linear-gradient(90deg, rgb(92 67 41 / 0.45) 0 5px, transparent 5px 9px) left 0 top
+      3px / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgb(92 67 41 / 0.45) 0 5px, transparent 5px 9px) left 0 bottom
+      3px / 100% 1px no-repeat;
+}
+
+.ribbon__track::after {
+  z-index: 2;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(100% / var(--steps) - 1px),
+    rgb(58 40 22 / 0.3) calc(100% / var(--steps) - 1px) calc(100% / var(--steps))
+  );
 }
 
 .ribbon__unlocked {
   position: absolute;
   inset: 0 auto 0 0;
   width: calc(var(--unlocked) * 100%);
-  background: linear-gradient(90deg, var(--color-gold-bright), var(--color-gold));
-  transition: width 200ms ease-out;
+  background:
+    linear-gradient(180deg, rgb(255 250 225 / 0.45), transparent 45%, rgb(58 40 22 / 0.2)),
+    var(--gilt-leaf);
+  transition: width 250ms ease-out;
 }
 
 .ribbon__playhead {
   position: absolute;
+  z-index: 3;
   top: 0;
   bottom: 0;
   left: calc(var(--playhead) * 100%);
   width: 3px;
   margin-left: -1px;
   background: var(--color-ink);
+  box-shadow: 0 0 4px rgb(255 248 230 / 0.9);
   opacity: 0;
 }
 

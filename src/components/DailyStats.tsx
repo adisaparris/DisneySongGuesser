@@ -46,7 +46,7 @@ export default function DailyStats({ stats, today, round }: Props) {
 
   return (
     <section className="daily-stats" aria-labelledby="daily-stats-title">
-      <h2 id="daily-stats-title" className="daily-stats__title">
+      <h2 id="daily-stats-title" className="daily-stats__title gilt page-heading">
         Your Daily Songs
       </h2>
       <dl className="daily-stats__figures">

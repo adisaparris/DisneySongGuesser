@@ -8,6 +8,8 @@ import type { AnswerKind } from '../game/match';
 import type { RoundState } from '../game/round';
 import AttemptList from './AttemptList';
 import ChallengeFriend from './ChallengeFriend';
+import { splitInitial } from './dropCap';
+import GiltFrame from './GiltFrame';
 import './ResultCard.css';
 
 type Props = {
@@ -43,6 +45,8 @@ export default function ResultCard({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [artFailed, setArtFailed] = useState(false);
   const won = round.status === 'won';
+  const heading = answer === 'movie' ? song.movie : song.title;
+  const initial = splitInitial(heading);
 
   // The guess box has gone, so move focus to the answer for keyboard and screen-reader users.
   useEffect(() => {
@@ -57,22 +61,39 @@ export default function ResultCard({
           : 'Not this time. The song was…'}
       </p>
       <div className="result__body">
-        {song.artworkUrl && !artFailed && (
-          <img
-            className="result__art"
-            src={song.artworkUrl}
-            alt=""
-            width={240}
-            height={240}
-            onError={() => setArtFailed(true)}
-          />
-        )}
+        <GiltFrame>
+          {song.artworkUrl && !artFailed ? (
+            <img
+              src={song.artworkUrl}
+              alt=""
+              width={240}
+              height={240}
+              onError={() => setArtFailed(true)}
+            />
+          ) : undefined}
+        </GiltFrame>
         <div className="result__text">
           <h2 id="result-title" className="result__title" ref={headingRef} tabIndex={-1}>
-            {answer === 'movie' ? song.movie : song.title}
+            {/* Screen readers get the title whole; the illuminated initial is for the eye. */}
+            <span className={initial ? 'result__title-text visually-hidden' : 'result__title-text'}>
+              {heading}
+            </span>
+            {initial && (
+              <span aria-hidden="true">
+                <span className="dropcap">
+                  <span className="dropcap__letter">{initial.initial}</span>
+                </span>
+                {initial.rest}
+              </span>
+            )}
           </h2>
           <p className="result__movie">
-            {answer === 'movie' ? `“${song.title}”` : song.movie} · {song.year}
+            {answer === 'movie' ? (
+              `“${song.title}”`
+            ) : (
+              <cite className="result__source">{song.movie}</cite>
+            )}{' '}
+            · {song.year}
           </p>
         </div>
       </div>

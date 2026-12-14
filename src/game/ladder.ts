@@ -7,6 +7,26 @@ export function formatSeconds(seconds: number): string {
   return `${Math.round(seconds * 10) / 10}\u00a0s`;
 }
 
+const WORDS: Record<number, string> = {
+  0.1: 'a tenth of a second',
+  0.25: 'a quarter of a second',
+  0.5: 'half a second',
+  1: 'one second',
+  2: 'two seconds',
+  3: 'three seconds',
+  4: 'four seconds',
+  5: 'five seconds',
+  8: 'eight seconds',
+  10: 'ten seconds',
+  15: 'fifteen seconds',
+  30: 'thirty seconds',
+};
+
+/** A clip length in words, as a chapter's subtitle: "a tenth of a second". */
+export function secondsInWords(seconds: number): string {
+  return WORDS[seconds] ?? formatSeconds(seconds);
+}
+
 export function chapterName(chapter: number): string {
   return `Chapter ${CHAPTER_NUMERALS[chapter]}`;
 }

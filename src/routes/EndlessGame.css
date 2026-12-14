@@ -6,9 +6,64 @@
 
 .endless__bar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+.endless__bar .streak {
+  padding-top: var(--space-2);
+}
+
+/*
+ * Settings: a red satin bookmark hanging from the rule above the page. The
+ * shape is drawn on ::before so the focus ring around the button isn't
+ * clipped away with it.
+ */
+.bookmark {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  min-width: 5.5rem;
+  min-height: 4.5rem;
+  margin-top: calc(-1 * var(--main-pad-top));
+  padding: calc(var(--main-pad-top) + var(--space-1)) var(--space-3) 1.5rem;
+  border: 0;
+  background: none;
+  color: var(--color-page);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+
+.bookmark::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.25),
+      transparent 25%,
+      rgb(255 255 255 / 0.12) 50%,
+      transparent 75%,
+      rgb(0 0 0 / 0.25)
+    ),
+    var(--color-ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 1rem), 0 100%);
+}
+
+.bookmark:hover {
+  transform: translateY(3px);
+}
+
+.bookmark:hover::before {
+  background-color: var(--color-ribbon-dark);
 }
 
 .endless__intro {

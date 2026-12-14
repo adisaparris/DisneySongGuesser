@@ -7,6 +7,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { clipPlayer } from '../audio/ClipPlayer';
+import PageTurn from '../components/PageTurn';
 import ResultCard from '../components/ResultCard';
 import RoundStage from '../components/RoundStage';
 import SettingsDrawer from '../components/SettingsDrawer';
@@ -231,9 +232,10 @@ function Game({ songs, mode }: { songs: Song[]; mode: EndlessMode }) {
           <span className="visually-hidden">, </span>
           Best <strong>{state.streak.best}</strong>
         </p>
+        {/* A ribbon bookmark hanging from the top of the page. */}
         <button
           type="button"
-          className="button"
+          className="bookmark"
           aria-haspopup="dialog"
           onClick={() => setSettingsOpen(true)}
         >
@@ -255,29 +257,31 @@ function Game({ songs, mode }: { songs: Song[]; mode: EndlessMode }) {
         <p className="notice">No songs match your settings, so every song is in play.</p>
       )}
 
-      {over ? (
-        <ResultCard
-          song={song}
-          round={round}
-          playing={previewPlaying}
-          ready={ready}
-          onTogglePreview={previewPlaying ? stopPreview : playPreview}
-          onNext={onNext}
-          answer={answer}
-          challenge={{ mode: answer }}
-        />
-      ) : (
-        <RoundStage
-          round={round}
-          ready={ready}
-          message={message}
-          suggest={suggest}
-          onPlay={onPlay}
-          onGuess={onGuess}
-          onSkip={onSkip}
-          answer={answer}
-        />
-      )}
+      <PageTurn turnKey={round.songId}>
+        {over ? (
+          <ResultCard
+            song={song}
+            round={round}
+            playing={previewPlaying}
+            ready={ready}
+            onTogglePreview={previewPlaying ? stopPreview : playPreview}
+            onNext={onNext}
+            answer={answer}
+            challenge={{ mode: answer }}
+          />
+        ) : (
+          <RoundStage
+            round={round}
+            ready={ready}
+            message={message}
+            suggest={suggest}
+            onPlay={onPlay}
+            onGuess={onGuess}
+            onSkip={onSkip}
+            answer={answer}
+          />
+        )}
+      </PageTurn>
     </div>
   );
 }

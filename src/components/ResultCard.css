@@ -24,24 +24,48 @@
   align-items: center;
 }
 
-.result__art {
-  width: min(15rem, 100%);
-  height: auto;
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-page);
-}
-
 .result__text {
   flex: 1 1 12rem;
 }
 
 .result__title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+  font-weight: 600;
   line-height: 1.15;
   color: var(--color-ink);
+}
+
+/*
+ * The illuminated initial: a Cinzel capital in gold leaf, boxed in a double
+ * gilt rule. Its gold is the deeper end (4.4:1 or more on its ground).
+ */
+.dropcap {
+  display: inline-block;
+  margin-right: 0.08em;
+  padding: 0.12em 0.18em 0.04em;
+  border: 2px solid var(--color-gold);
+  border-radius: 0.1em;
+  background: radial-gradient(circle at 50% 35%, var(--color-paper-white), var(--color-parchment));
+  box-shadow:
+    inset 0 0 0 2px var(--color-page),
+    inset 0 0 0 3px var(--color-gold),
+    0 1px 3px rgb(58 40 22 / 0.2);
+  color: var(--color-gold-deep);
+  font-family: var(--font-display);
+  font-size: 1.45em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: -0.14em;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .dropcap__letter {
+    background: linear-gradient(180deg, #6e4f0f 0%, #8a6416 40%, #5f440c 60%, #7d5a12 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .result__title:focus {
@@ -49,8 +73,12 @@
 }
 
 .result__movie {
-  margin: var(--space-1) 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--color-ink-soft);
+}
+
+.result__source {
+  font-style: italic;
 }
 
 .result__actions {

@@ -239,7 +239,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 - [x] Challenge route, plus a results comparison that handles invalid or old links cleanly
 
 ### Phase 7: Storybook polish
-- [ ] Parchment theme, fonts, chapter ribbon, page-turn transition, drop cap, gilt frame, ornaments
+- [x] Parchment theme, fonts, chapter ribbon, page-turn transition, drop cap, gilt frame, ornaments
 - [ ] Footer disclaimer, Apple Music links, and a favicon and social-preview image (original art only)
 - [ ] Contrast pass and reduced-motion pass
 

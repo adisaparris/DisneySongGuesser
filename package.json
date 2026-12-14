@@ -16,6 +16,8 @@
     "songs:daily": "node scripts/build-daily.ts"
   },
   "dependencies": {
+    "@fontsource-variable/cinzel": "^5.3.1",
+    "@fontsource-variable/eb-garamond": "^5.3.1",
     "fuse.js": "^7.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
