@@ -233,7 +233,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 - [x] Movie autocomplete, movie answer matching including the remake cases, and a separate streak
 
 ### Phase 6: Challenge links
-- [ ] Encode and decode in `challenge.ts`, with unit tests that round-trip the data
+- [x] Encode and decode in `challenge.ts`, with unit tests that round-trip the data
 - [ ] Challenge route, plus a results comparison that handles invalid or old links cleanly
 
 ### Phase 7: Storybook polish
