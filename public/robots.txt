@@ -1,0 +1,9 @@
+# AK Songbook is unlisted: please don't crawl or index it.
+#
+# Note: crawlers only read robots.txt from the root of a host. On a GitHub
+# Pages project site this file is served from /<repo-name>/robots.txt, so the
+# <meta name="robots" content="noindex, nofollow"> tag in index.html is what
+# actually keeps the pages out of search results. This file takes effect if
+# the site ever moves to the root of its own domain.
+User-agent: *
+Disallow: /

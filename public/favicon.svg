@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Placeholder mark: a four-point star on a parchment tile. Original art. -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#f3e7cc" stroke="#9a7424" stroke-width="3"/>
+  <path d="M32 10 L37 27 L54 32 L37 37 L32 54 L27 37 L10 32 L27 27 Z" fill="#b08a2e"/>
+</svg>

@@ -1,0 +1,23 @@
+import { HashRouter, Route, Routes } from 'react-router';
+import Layout from './components/Layout';
+import Home from './routes/Home';
+import NotFound from './routes/NotFound';
+import SpikePage from './spike/SpikePage';
+
+/**
+ * HashRouter keeps every route after the "#", so GitHub Pages only ever has to
+ * serve index.html from /<repo-name>/ and deep links never 404.
+ */
+export default function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="spike" element={<SpikePage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  );
+}

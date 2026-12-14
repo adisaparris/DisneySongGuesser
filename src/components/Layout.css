@@ -1,0 +1,38 @@
+.app-header {
+  padding: var(--space-5) var(--space-4) var(--space-3);
+  text-align: center;
+}
+
+.app-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.app-footer {
+  padding: var(--space-5) var(--space-4);
+  border-top: 1px solid var(--color-rule);
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-ink-soft);
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+.app-title a {
+  color: inherit;
+  text-decoration: none;
+}

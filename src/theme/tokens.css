@@ -1,0 +1,46 @@
+/*
+ * Design tokens. Phase 7 fills in the full storybook look; these are the
+ * foundations everything else builds on.
+ *
+ * Contrast (WCAG 2.x, checked against both parchment tones):
+ *   ink 11.5:1 / 9.8:1, ink-soft 7.5:1 / 6.4:1, success 6.3:1 / 5.4:1,
+ *   danger 6.8:1 / 5.8:1 — all pass AA for body text.
+ *   gold 3.1:1 on --color-parchment only: large display type and ornaments,
+ *   never small text, and never on --color-parchment-deep (2.7:1).
+ */
+:root {
+  /* Pages */
+  --color-parchment: #f3e7cc;
+  --color-parchment-deep: #e8d6ae;
+  --color-rule: #c9ad74;
+
+  /* Ink (body text) */
+  --color-ink: #3a2816;
+  --color-ink-soft: #5c4329;
+
+  /* Gold leaf (display type and ornaments only) */
+  --color-gold: #a67c1f;
+  --color-gold-bright: #d9b45a;
+
+  /* Status */
+  --color-success: #2f5d2a;
+  --color-danger: #8f2a1c;
+
+  /* Type. Phase 7 swaps in the web fonts. */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius: 0.5rem;
+  --page-width: 42rem;
+  --shadow-page: 0 1px 2px rgb(58 40 22 / 0.15), 0 8px 24px rgb(58 40 22 / 0.12);
+}
