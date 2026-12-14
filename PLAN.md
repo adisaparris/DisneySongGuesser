@@ -1,8 +1,8 @@
-# AK Songbook — Build Plan
+# Disney Guessdle — Build Plan
 
 A fan-made Disney song-guessing game with a storybook look, inspired by [SongSpot](https://songspot.net). You hear a tiny slice of a Disney song and try to name it. Every miss or skip plays more of the song.
 
-> **Working title:** AK Songbook. You can rename it later by changing `APP_NAME` in `src/config.ts`.
+> **Name:** Disney Guessdle (the working title was AK Songbook). You can rename it by changing `APP_NAME` in `src/config.ts`.
 
 ---
 
@@ -27,8 +27,8 @@ A fan-made Disney song-guessing game with a storybook look, inspired by [SongSpo
 - **Rules to stay clear of Disney's intellectual property:**
   - No lyrics anywhere in the app or its data.
   - No Disney logos, characters, castle silhouettes, mouse ears, or Disney-style fonts.
-  - "Disney" doesn't appear in the app name or logo.
-  - The footer reads: *"Fan-made game. Not affiliated with or endorsed by Disney. Song previews courtesy of Apple Music."*
+  - "Disney" appears only in the app name, "Disney Guessdle": the owner's choice, made knowing the risk. It stays out of the icon and any other mark.
+  - The footer reads: *"Fan-made game. Not affiliated with or endorsed by Disney. Song previews and artwork courtesy of Apple Music."*
   - Every reveal links to the track on Apple Music.
 
 ---
@@ -56,7 +56,7 @@ The reveal ladder comes from SongSpot and has 5 steps, called chapters: **0.1 s 
 - Everyone gets the same song each day. It resets at midnight US Central time, set by `DAILY_TZ` in the config.
 - `scripts/build-daily.ts` pre-generates `public/data/daily.json`, which maps each date to a song ID, 365 days ahead. It draws from tier 1–2 songs across every category. There are fewer of those than days in a year, so it cycles: every tier 1–2 song plays once before any song comes back, and a song never returns within 120 days. Because the schedule is fixed ahead of time, adding songs later doesn't change past or future days. `.github/workflows/refresh-daily.yml` reruns it on the 1st of each month, commits the new days and redeploys, so the schedule always runs about a year ahead.
 - Players get one attempt a day, and the result is saved. The mode keeps a daily streak and stats: games played, win percentage, and how often each chapter was the winning one.
-- Players can share a text result, for example `AK Songbook #142 🎵 ⬛⬛🟨✅ (2s)`, with one square per chapter used. It copies to the clipboard or uses the Web Share API.
+- Players can share a text result, for example `Disney Guessdle #142 🎵 ⬛⬛🟨✅ (2s)`, with one square per chapter used. It copies to the clipboard or uses the Web Share API.
 - The puzzle number counts the days since `LAUNCH_DATE`.
 
 ### Guess the Movie

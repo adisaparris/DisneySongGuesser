@@ -257,10 +257,10 @@ describe('challenge wording', () => {
       expect(text.split('\n')[1]).toBe('https://example.test/#/c/abc');
     }
     expect(challengeMessage(base, 'u')).toBe(
-      `I got this song at 0.5${S}s on AK Songbook. Can you beat that?\nu`,
+      `I got this song at 0.5${S}s on Disney Guessdle. Can you beat that?\nu`,
     );
     expect(challengeMessage({ ...base, mode: 'movie', result: null }, 'u')).toBe(
-      'I didn’t get this song’s movie on AK Songbook. Can you?\nu',
+      'I didn’t get this song’s movie on Disney Guessdle. Can you?\nu',
     );
     expect(challengeMessage({ ...base, mode: 'daily', date: '2026-12-14' }, 'u')).toMatch(
       /^I got the Daily Song at/,

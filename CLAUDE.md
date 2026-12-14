@@ -1,4 +1,4 @@
-# AK Songbook
+# Disney Guessdle
 
 A fan-made Disney song-guessing game with a storybook look, in the style of SongSpot. It's a static site hosted on GitHub Pages.
 **The full roadmap is in `PLAN.md`.** Work one phase at a time, tick off tasks in `PLAN.md` as you finish them, and stop for review at the end of each phase.
@@ -20,7 +20,7 @@ Vite + React + TypeScript · plain CSS with tokens in `src/theme/tokens.css` · 
 - **Only code in `scripts/` calls the iTunes Search or Lookup API.** The app never calls it during gameplay. Make at most 1 request every 3.5 seconds, and cache responses on disk.
 - **No song lyrics anywhere:** not in data, UI, hints, tests or comments.
 - **No Disney logos, characters, castle silhouettes, mouse ears or Disney-style fonts.** Every ornament is original SVG or CSS.
-- **Keep "Disney" out of the app name and logo, and keep the footer disclaimer.**
+- **The app is named "Disney Guessdle"; that's the owner's choice.** Keep "Disney" out of the icon and any other mark, never use Disney's own marks or artwork, and always keep the footer disclaimer.
 - **`data/songs.seed.json` is the source of truth.** Everything in `public/data/*.json` is generated, so never edit it by hand.
 - **All persistence goes through `src/storage.ts`, using versioned keys (`aksb:v1:*`).**
 - **Answers are matched on normalized strings plus aliases, never on IDs.** Normalizing means lowercasing, stripping punctuation and accents, turning "&" into "and", and dropping a leading "the".

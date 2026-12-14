@@ -270,7 +270,7 @@ const at = (chapter: number) => formatSeconds(LADDER[chapter]);
 const subject = (mode: ChallengeMode) =>
   mode === 'movie' ? 'this song’s movie' : mode === 'daily' ? 'the Daily Song' : 'this song';
 
-/** What the sender's link says, e.g. "I got this song at 0.5 s on AK Songbook. Can you beat that?" */
+/** What the sender's link says, e.g. "I got this song at 0.5 s on Disney Guessdle. Can you beat that?" */
 export function challengeMessage(challenge: Challenge, url: string): string {
   const line =
     challenge.result === null

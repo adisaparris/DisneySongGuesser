@@ -1,7 +1,7 @@
 /**
  * The Daily Song result as text to share, e.g.
  *
- *   AK Songbook #142 🎵 ⬛🟥🟨✅ (8s)
+ *   Disney Guessdle #142 🎵 ⬛🟥🟨✅ (8s)
  *
  * One mark per chapter used: ⬛ skipped, 🟥 a wrong song, 🟨 a wrong song
  * from the right movie, ✅ named it. A loss ends in ❌ instead of the clip
