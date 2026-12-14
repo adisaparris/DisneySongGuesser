@@ -67,6 +67,8 @@ The reveal ladder comes from SongSpot and has 5 steps, called chapters: **0.1 s 
 ### Challenge a Friend
 - After any round, "Challenge a friend" creates a link like `#/c/<code>`. The code holds the song ID, the mode, the sender's result, and an optional sender name. It's encoded as base64url of salted JSON so the song title can't be read from the link.
 - The friend plays the same song. Their result screen compares the two scores, for example "Sender got it at 0.5s, you got it at 2s."
+- The link also carries the round's starting chapter, last chapter and (on Expert) clip start, so the friend hears the same clips. A checksum makes a link damaged in copying show an error instead of a different challenge.
+- A challenge from the Daily Song, opened the same day, plays as the friend's own Daily (one attempt, counted in their stats) and then compares, so it can't spoil their day. Opened on a later day, it plays like any other challenge.
 
 ---
 
@@ -233,8 +235,8 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 - [x] Movie autocomplete, movie answer matching including the remake cases, and a separate streak
 
 ### Phase 6: Challenge links
-- [ ] Encode and decode in `challenge.ts`, with unit tests that round-trip the data
-- [ ] Challenge route, plus a results comparison that handles invalid or old links cleanly
+- [x] Encode and decode in `challenge.ts`, with unit tests that round-trip the data
+- [x] Challenge route, plus a results comparison that handles invalid or old links cleanly
 
 ### Phase 7: Storybook polish
 - [ ] Parchment theme, fonts, chapter ribbon, page-turn transition, drop cap, gilt frame, ornaments

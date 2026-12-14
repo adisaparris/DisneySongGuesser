@@ -89,6 +89,16 @@ export function startOfDay(timeZone: string, date: DateKey): Date {
   return new Date(midnightUtc - offsetAt(timeZone, new Date(guess)));
 }
 
+/** "December 14, 2026", in the reader's own language. */
+export function longDate(date: DateKey): string {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 /** The instant the day after `instant`'s date begins in `timeZone`. */
 export function nextMidnight(timeZone: string, instant: Date = new Date()): Date {
   return startOfDay(timeZone, addDays(dateKeyIn(timeZone, instant), 1));

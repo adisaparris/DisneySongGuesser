@@ -5,17 +5,19 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { clipPlayer } from '../audio/ClipPlayer';
+import ChallengeVerdict from '../components/ChallengeVerdict';
 import Countdown from '../components/Countdown';
 import DailyStats from '../components/DailyStats';
 import ResultCard from '../components/ResultCard';
 import RoundStage from '../components/RoundStage';
 import ShareButton from '../components/ShareButton';
 import { useShortcuts } from '../components/shortcuts';
+import { usePreview } from '../components/usePreview';
 import { useRoundControls } from '../components/useRoundControls';
 import { DAILY_TZ } from '../config';
 import type { DailySchedule, Song } from '../data/schema';
 import { useDailySchedule, useSongs } from '../data/useSongs';
+import { challengeIntro, challengeTitle, type Challenge } from '../game/challenge';
 import {
   applyDailyEvent,
   currentStreak,
@@ -26,7 +28,14 @@ import {
   type DailyPuzzle,
   type DailyState,
 } from '../game/daily';
-import { addDays, dateKeyIn, nextMidnight, startOfDay, type DateKey } from '../game/dates';
+import {
+  addDays,
+  dateKeyIn,
+  longDate,
+  nextMidnight,
+  startOfDay,
+  type DateKey,
+} from '../game/dates';
 import { isFresh, isOver, type RoundEvent } from '../game/round';
 import { roundMarks, shareText } from '../game/share';
 import { createSuggester, type Suggestion } from '../game/suggest';
@@ -60,15 +69,11 @@ function useToday(): [DateKey, () => void] {
   return [today, refresh];
 }
 
-const longDate = (date: DateKey) =>
-  new Date(`${date}T12:00:00Z`).toLocaleDateString(undefined, {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-
-export default function Daily() {
+/**
+ * The Daily Song page. A challenge link for today's song opens it too, with
+ * the challenge: it plays as the friend's own Daily, then compares results.
+ */
+export default function Daily({ challenge }: { challenge?: Challenge }) {
   const songs = useSongs();
   const schedule = useDailySchedule();
   const error = songs.error ?? schedule.error;
@@ -90,10 +95,12 @@ export default function Daily() {
     );
   }
   if (!songs.songs || !schedule.data) return <p className="notice">Opening today’s page…</p>;
-  return <DailyDay songs={songs.songs} schedule={schedule.data} />;
+  return <DailyDay songs={songs.songs} schedule={schedule.data} challenge={challenge} />;
 }
 
-function DailyDay({ songs, schedule }: { songs: Song[]; schedule: DailySchedule }) {
+type DayProps = { songs: Song[]; schedule: DailySchedule; challenge?: Challenge };
+
+function DailyDay({ songs, schedule, challenge }: DayProps) {
   const byId = useMemo(() => new Map(songs.map((s) => [s.id, s])), [songs]);
   const suggest = useMemo(() => createSuggester(songs), [songs]);
   const [today, refreshToday] = useToday();
@@ -135,6 +142,7 @@ function DailyDay({ songs, schedule }: { songs: Song[]; schedule: DailySchedule 
       newDay={today !== lookup.puzzle.date}
       onNewDay={goToToday}
       onCountdownDone={refreshToday}
+      challenge={challenge?.date === lookup.puzzle.date ? challenge : undefined}
     />
   );
 }
@@ -148,9 +156,20 @@ type GameProps = {
   newDay: boolean;
   onNewDay: () => void;
   onCountdownDone: () => void;
+  /** A friend's challenge for this day's song. */
+  challenge?: Challenge;
 };
 
-function DailyGame({ puzzle, songs, byId, suggest, newDay, onNewDay, onCountdownDone }: GameProps) {
+function DailyGame({
+  puzzle,
+  songs,
+  byId,
+  suggest,
+  newDay,
+  onNewDay,
+  onCountdownDone,
+  challenge,
+}: GameProps) {
   const song = byId.get(puzzle.songId)!;
   const [state, setState] = useState(() => startDaily(puzzle, loadSaved()));
   const latest = useRef(state);
@@ -171,31 +190,7 @@ function DailyGame({ puzzle, songs, byId, suggest, newDay, onNewDay, onCountdown
   const over = isOver(round);
 
   // Everyone gets the same song, so a preview that won't load can't be swapped: offer a retry.
-  const [readyUrl, setReadyUrl] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [loadAttempt, setLoadAttempt] = useState(0);
-  useEffect(() => {
-    let cancelled = false;
-    const url = song.previewUrl;
-    clipPlayer.load(url).then(
-      () => {
-        if (!cancelled) setReadyUrl(url);
-      },
-      (err: unknown) => {
-        if (cancelled) return;
-        console.warn(`The preview for ${song.id} didn't load.`, err);
-        setFailed(true);
-      },
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [song, loadAttempt]);
-
-  // Stop the music when leaving the page.
-  useEffect(() => () => clipPlayer.stop(), []);
-
-  const ready = readyUrl === song.previewUrl;
+  const { ready, failed, retry } = usePreview(song);
 
   const getRound = useCallback(() => latest.current.game.round, []);
   const songFor = useCallback((id: string) => byId.get(id)!, [byId]);
@@ -242,14 +237,7 @@ function DailyGame({ puzzle, songs, byId, suggest, newDay, onNewDay, onCountdown
       {failed && (
         <div className="notice" role="alert">
           <p>Today’s song isn’t loading. Check your connection, then try again.</p>
-          <button
-            type="button"
-            className="button"
-            onClick={() => {
-              setFailed(false);
-              setLoadAttempt((n) => n + 1);
-            }}
-          >
+          <button type="button" className="button" onClick={retry}>
             Try again
           </button>
         </div>
@@ -257,12 +245,15 @@ function DailyGame({ puzzle, songs, byId, suggest, newDay, onNewDay, onCountdown
 
       {over ? (
         <>
+          {challenge && <ChallengeVerdict challenge={challenge} round={round} />}
           <ResultCard
             song={song}
             round={round}
             playing={previewPlaying}
             ready={ready}
             onTogglePreview={previewPlaying ? stopPreview : playPreview}
+            challenge={{ mode: 'daily', date: puzzle.date }}
+            focusOnMount={!challenge}
           />
           <div className="daily__next">
             <ShareButton text={share} />
@@ -283,7 +274,14 @@ function DailyGame({ puzzle, songs, byId, suggest, newDay, onNewDay, onCountdown
         </>
       ) : (
         <>
-          <p className="daily__intro">Everyone gets the same song today, and you get one go.</p>
+          {challenge ? (
+            <p className="daily__intro">
+              <strong>{challengeTitle(challenge)}.</strong> {challengeIntro(challenge)} It’s today’s
+              Daily Song, so you get one go and it counts toward your stats.
+            </p>
+          ) : (
+            <p className="daily__intro">Everyone gets the same song today, and you get one go.</p>
+          )}
           <RoundStage
             round={round}
             ready={ready}

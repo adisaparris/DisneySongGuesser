@@ -27,7 +27,11 @@ export type StorageKey =
   /** The latest Daily Song round, finished or not, with its date. */
   | 'daily:game'
   /** Daily games played and won, wins by chapter, and the daily streak. */
-  | 'daily:stats';
+  | 'daily:stats'
+  /** The name the player puts on challenges they send. */
+  | 'challenge:name'
+  /** The latest challenge played from a link: its code and the round. */
+  | 'challenge:game';
 
 type Backend = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 

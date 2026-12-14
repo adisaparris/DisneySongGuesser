@@ -264,6 +264,7 @@ function Game({ songs, mode }: { songs: Song[]; mode: EndlessMode }) {
           onTogglePreview={previewPlaying ? stopPreview : playPreview}
           onNext={onNext}
           answer={answer}
+          challenge={{ mode: answer }}
         />
       ) : (
         <RoundStage
