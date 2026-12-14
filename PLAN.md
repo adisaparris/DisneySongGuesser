@@ -225,7 +225,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 ### Phase 4: Daily Song & sharing
 - [x] Write `build-daily.ts` and generate `daily.json`
 - [x] Daily route with one attempt a day, the saved result, a countdown to the next song, and stats with a distribution chart
-- [ ] Share text using the clipboard or Web Share API
+- [x] Share text using the clipboard or Web Share API
 - **Done when:** the daily song changes at midnight Central and a refresh can't replay it.
 
 ### Phase 5: Guess the Movie

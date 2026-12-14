@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LADDER } from '../config';
 import type { Song } from '../data/schema';
 import { chapterName, formatSeconds } from '../game/ladder';
@@ -16,8 +16,6 @@ type Props = {
   onTogglePreview: () => void;
   /** Unlimited moves on to the next song; Daily has no next song. */
   onNext?: () => void;
-  /** More actions, after the preview and Apple Music (Daily's Share). */
-  children?: ReactNode;
 };
 
 /** The reveal: title, movie, year and artwork, the full preview, and a link to Apple Music. */
@@ -28,7 +26,6 @@ export default function ResultCard({
   ready,
   onTogglePreview,
   onNext,
-  children,
 }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [artFailed, setArtFailed] = useState(false);
@@ -76,7 +73,6 @@ export default function ResultCard({
           Open in Apple Music
           <span className="visually-hidden"> (opens in a new tab)</span>
         </a>
-        {children}
         {onNext && (
           <button type="button" className="button button--primary" onClick={onNext}>
             Next song <span aria-hidden="true">→</span>

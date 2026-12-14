@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import './ShareButton.css';
+
+type Outcome = 'idle' | 'copied' | 'failed';
+
+/** Phones get the share sheet; elsewhere the text goes to the clipboard. */
+function prefersShareSheet(): boolean {
+  return (
+    typeof navigator.share === 'function' &&
+    typeof matchMedia === 'function' &&
+    matchMedia('(pointer: coarse)').matches
+  );
+}
+
+/**
+ * Shares the day's result with the Web Share API or the clipboard. If both
+ * fail, the text is shown so it can be copied by hand.
+ */
+export default function ShareButton({ text }: { text: string }) {
+  const [outcome, setOutcome] = useState<Outcome>('idle');
+
+  async function share() {
+    if (prefersShareSheet()) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch (err) {
+        // Closing the share sheet is a choice, not a failure.
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      setOutcome('copied');
+    } catch {
+      setOutcome('failed');
+    }
+  }
+
+  return (
+    <div className="share">
+      <button type="button" className="button button--primary" onClick={() => void share()}>
+        Share your result
+      </button>
+      <p className="share__status" role="status">
+        {outcome === 'copied' && 'Copied. Paste it wherever you like.'}
+        {outcome === 'failed' && 'Couldn’t copy it. Select the text below and copy it yourself.'}
+      </p>
+      {outcome === 'failed' && (
+        <textarea
+          className="share__text"
+          readOnly
+          value={text}
+          rows={2}
+          aria-label="Your result"
+          onFocus={(e) => e.currentTarget.select()}
+        />
+      )}
+    </div>
+  );
+}

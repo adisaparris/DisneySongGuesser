@@ -10,6 +10,7 @@ import Countdown from '../components/Countdown';
 import DailyStats from '../components/DailyStats';
 import ResultCard from '../components/ResultCard';
 import RoundStage from '../components/RoundStage';
+import ShareButton from '../components/ShareButton';
 import { useShortcuts } from '../components/shortcuts';
 import { useRoundControls } from '../components/useRoundControls';
 import { DAILY_TZ } from '../config';
@@ -27,6 +28,7 @@ import {
 } from '../game/daily';
 import { addDays, dateKeyIn, nextMidnight, startOfDay, type DateKey } from '../game/dates';
 import { isFresh, isOver, type RoundEvent } from '../game/round';
+import { roundMarks, shareText } from '../game/share';
 import { createSuggester, type Suggestion } from '../game/suggest';
 import { store } from '../storage';
 import './Daily.css';
@@ -127,6 +129,7 @@ function DailyDay({ songs, schedule }: { songs: Song[]; schedule: DailySchedule 
     <DailyGame
       key={lookup.puzzle.date}
       puzzle={lookup.puzzle}
+      songs={songs}
       byId={byId}
       suggest={suggest}
       newDay={today !== lookup.puzzle.date}
@@ -138,6 +141,7 @@ function DailyDay({ songs, schedule }: { songs: Song[]; schedule: DailySchedule 
 
 type GameProps = {
   puzzle: DailyPuzzle;
+  songs: Song[];
   byId: Map<string, Song>;
   suggest: (query: string) => Suggestion[];
   /** It's past midnight: today's puzzle is a newer one. */
@@ -146,7 +150,7 @@ type GameProps = {
   onCountdownDone: () => void;
 };
 
-function DailyGame({ puzzle, byId, suggest, newDay, onNewDay, onCountdownDone }: GameProps) {
+function DailyGame({ puzzle, songs, byId, suggest, newDay, onNewDay, onCountdownDone }: GameProps) {
   const song = byId.get(puzzle.songId)!;
   const [state, setState] = useState(() => startDaily(puzzle, loadSaved()));
   const latest = useRef(state);
@@ -214,6 +218,14 @@ function DailyGame({ puzzle, byId, suggest, newDay, onNewDay, onCountdownDone }:
   }, [newDay, untouched, onNewDay]);
 
   const nextAt = useMemo(() => startOfDay(DAILY_TZ, addDays(puzzle.date, 1)), [puzzle.date]);
+  const share = over
+    ? shareText(
+        puzzle.number,
+        round,
+        roundMarks(round, song, songs),
+        `${location.origin}${location.pathname}#/daily`,
+      )
+    : '';
 
   return (
     <div className="daily">
@@ -253,6 +265,7 @@ function DailyGame({ puzzle, byId, suggest, newDay, onNewDay, onCountdownDone }:
             onTogglePreview={previewPlaying ? stopPreview : playPreview}
           />
           <div className="daily__next">
+            <ShareButton text={share} />
             {newDay ? (
               <>
                 <p>A new Daily Song is ready.</p>
