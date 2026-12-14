@@ -206,7 +206,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 ### Phase 1: Song data
 - [x] Write the seed schema and its TypeScript types, then draft a seed of about 250 songs
 - [x] Write `resolve-songs.ts` with caching, throttling and `review.md` output
-- [ ] Generate `songs.json`. Add Vitest checks for unique IDs, a `previewUrl` on every song, and valid category and tier values.
+- [x] Generate `songs.json`. Add Vitest checks for unique IDs, a `previewUrl` on every song, and valid category and tier values.
 - **Done when:** `review.md` is short enough for Adisa to fix by hand in one sitting.
 
 ### Phase 2: Core round & Unlimited mode
