@@ -24,8 +24,9 @@ export function shortcutFor({ key, modified, repeat, inControl }: KeyInfo): Shor
   return null;
 }
 
+/** Where the shortcuts stay off: form controls, links, and anything in a dialog (the settings drawer). */
 const CONTROLS =
-  'input, textarea, select, button, a[href], [contenteditable=""], [contenteditable="true"]';
+  'input, textarea, select, button, a[href], [contenteditable=""], [contenteditable="true"], dialog';
 
 /** Calls the handler for each shortcut; leave one out to turn it off. */
 export function useShortcuts(handlers: Partial<Record<Shortcut, () => void>>): void {

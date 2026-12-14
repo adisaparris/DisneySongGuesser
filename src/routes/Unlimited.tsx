@@ -10,23 +10,30 @@ import AttemptList from '../components/AttemptList';
 import ChapterRibbon from '../components/ChapterRibbon';
 import GuessBox from '../components/GuessBox';
 import ResultCard from '../components/ResultCard';
+import SettingsDrawer from '../components/SettingsDrawer';
 import { useShortcuts } from '../components/shortcuts';
 import type { Song } from '../data/schema';
 import { useSongs } from '../data/useSongs';
 import { chapterName, formatSeconds, skipGain } from '../game/ladder';
 import { isCorrect } from '../game/match';
-import { isBag } from '../game/pool';
-import { alreadyGuessed, clipSeconds, isOver } from '../game/round';
+import { isBag, poolCounts } from '../game/pool';
+import { alreadyGuessed, clipSeconds, isFresh, isOver } from '../game/round';
+import type { Settings } from '../game/settings';
 import { isStreak } from '../game/streak';
 import { createSuggester } from '../game/suggest';
 import {
+  applyDeal,
   applyRoundEvent,
+  dealFor,
   isUnlimitedGame,
   nextRound,
   replaceSong,
+  rerollCosts,
+  rerollRound,
   startUnlimited,
   type UnlimitedState,
 } from '../game/unlimited';
+import { updateSettings, useSettings } from '../settingsStore';
 import { store } from '../storage';
 import './Unlimited.css';
 
@@ -70,10 +77,23 @@ export default function Unlimited() {
 
 function UnlimitedGame({ songs }: { songs: Song[] }) {
   const byId = useMemo(() => new Map(songs.map((s) => [s.id, s])), [songs]);
-  const pool = useMemo(() => songs.map((s) => s.id), [songs]);
+  const allIds = useMemo(() => songs.map((s) => s.id), [songs]);
+  // Suggestions always cover every song, so they never hint at the filters.
   const suggest = useMemo(() => createSuggester(songs), [songs]);
 
-  const [state, setState] = useState(() => startUnlimited(pool, loadSaved()));
+  const settings = useSettings();
+  const { difficulty, category, era, startChapter } = settings;
+  const deal = useMemo(
+    () => dealFor(songs, { difficulty, category, era, startChapter }),
+    [songs, difficulty, category, era, startChapter],
+  );
+
+  const counts = useMemo(
+    () => poolCounts(songs, { difficulty, category, era }),
+    [songs, difficulty, category, era],
+  );
+
+  const [state, setState] = useState(() => startUnlimited(deal, loadSaved(), Math.random, allIds));
   // The latest state, readable synchronously from event handlers and audio callbacks.
   const latest = useRef(state);
   const update = useCallback((change: (s: UnlimitedState) => UnlimitedState) => {
@@ -115,13 +135,13 @@ function UnlimitedGame({ songs }: { songs: Song[] }) {
         console.warn(`The preview for ${song.id} didn't load.`, err);
         failures.current += 1;
         if (failures.current >= MAX_PREVIEW_FAILURES) setPreviewsBroken(true);
-        else update((s) => replaceSong(s, pool));
+        else update((s) => replaceSong(s, deal));
       },
     );
     return () => {
       cancelled = true;
     };
-  }, [song, pool, update, loadAttempt]);
+  }, [song, deal, update, loadAttempt]);
 
   // Load the next song while the result is showing, so Next is instant.
   const nextId = state.game.next;
@@ -139,11 +159,13 @@ function UnlimitedGame({ songs }: { songs: Song[] }) {
   const playClip = useCallback(() => {
     const r = latest.current.game.round;
     const s = byId.get(r.songId)!;
-    const started = clipPlayer.play(s.previewUrl, s.startOffset, clipSeconds(r), () =>
-      update((st) => applyRoundEvent(st, { type: 'clipEnded' }, pool)),
+    // Expert and Impossible rounds carry their own random start.
+    const offset = r.offset ?? s.startOffset;
+    const started = clipPlayer.play(s.previewUrl, offset, clipSeconds(r), () =>
+      update((st) => applyRoundEvent(st, { type: 'clipEnded' }, deal)),
     );
-    if (started) update((st) => applyRoundEvent(st, { type: 'play' }, pool));
-  }, [byId, pool, update]);
+    if (started) update((st) => applyRoundEvent(st, { type: 'play' }, deal));
+  }, [byId, deal, update]);
 
   const playPreview = useCallback(() => {
     const s = byId.get(latest.current.game.round.songId)!;
@@ -177,7 +199,7 @@ function UnlimitedGame({ songs }: { songs: Song[] }) {
   function onSkip() {
     if (isOver(latest.current.game.round)) return;
     afterAttempt(
-      update((s) => applyRoundEvent(s, { type: 'skip' }, pool)),
+      update((s) => applyRoundEvent(s, { type: 'skip' }, deal)),
       'Skipped.',
     );
   }
@@ -191,7 +213,7 @@ function UnlimitedGame({ songs }: { songs: Song[] }) {
     }
     const correct = isCorrect(text, byId.get(r.songId)!);
     afterAttempt(
-      update((s) => applyRoundEvent(s, { type: 'guess', text, correct }, pool)),
+      update((s) => applyRoundEvent(s, { type: 'guess', text, correct }, deal)),
       `Not “${text}”.`,
     );
   }
@@ -199,7 +221,22 @@ function UnlimitedGame({ songs }: { songs: Song[] }) {
   function onNext() {
     stopPreview();
     setMessage('');
-    update((s) => nextRound(s, pool));
+    update((s) => nextRound(s, deal));
+  }
+
+  const [settingsOpen, setSettingsOpen] = useState(false);
+
+  function onSettingsChange(change: Partial<Settings>) {
+    const next = updateSettings(change);
+    // A round that hasn't started is re-dealt at once; one in progress finishes first.
+    update((s) => applyDeal(s, dealFor(songs, next)));
+  }
+
+  function onReroll() {
+    stopPreview();
+    setMessage('');
+    setSettingsOpen(false);
+    update((s) => rerollRound(s, deal));
   }
 
   useShortcuts({
@@ -231,12 +268,35 @@ function UnlimitedGame({ songs }: { songs: Song[] }) {
 
   return (
     <div className="unlimited">
-      <p className="streak">
-        Streak <strong>{state.streak.current}</strong>
-        <span aria-hidden="true"> · </span>
-        <span className="visually-hidden">, </span>
-        Best <strong>{state.streak.best}</strong>
-      </p>
+      <div className="unlimited__bar">
+        <p className="streak">
+          Streak <strong>{state.streak.current}</strong>
+          <span aria-hidden="true"> · </span>
+          <span className="visually-hidden">, </span>
+          Best <strong>{state.streak.best}</strong>
+        </p>
+        <button
+          type="button"
+          className="button"
+          aria-haspopup="dialog"
+          onClick={() => setSettingsOpen(true)}
+        >
+          Settings
+        </button>
+      </div>
+      <SettingsDrawer
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        settings={settings}
+        counts={counts}
+        onChange={onSettingsChange}
+        roundInProgress={!over && !isFresh(round)}
+        onReroll={onReroll}
+        rerollEndsStreak={rerollCosts(state) ? state.streak.current : 0}
+      />
+      {deal.fellBack && (
+        <p className="notice">No songs match your settings, so every song is in play.</p>
+      )}
 
       {over ? (
         <ResultCard

@@ -12,6 +12,9 @@ export const LADDER = [0.1, 0.5, 2, 8, 15] as const;
 /** Roman numerals used to label the chapters on the ribbon. */
 export const CHAPTER_NUMERALS = ['I', 'II', 'III', 'IV', 'V'] as const;
 
+/** Below this many songs, the settings drawer warns that songs will come round again soon. */
+export const SMALL_POOL = 10;
+
 /** Apple's iTunes previews are 30-second excerpts. */
 export const PREVIEW_LENGTH_S = 30;
 

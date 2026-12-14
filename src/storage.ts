@@ -17,7 +17,9 @@ export type StorageKey =
   /** Unlimited mode's current and best streak. */
   | 'unlimited:streak'
   /** Song IDs already played in the current pass through the pool. */
-  | 'unlimited:bag';
+  | 'unlimited:bag'
+  /** The player's settings (difficulty, filters, starting clip, volume, motion). */
+  | 'settings';
 
 type Backend = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 

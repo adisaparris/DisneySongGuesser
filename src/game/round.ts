@@ -29,6 +29,11 @@ export type RoundState = {
   firstChapter: number;
   /** The last chapter this round can reach (Impossible mode stops early). */
   lastChapter: number;
+  /**
+   * Where in the preview the clips start, in seconds (Expert and Impossible).
+   * Unset: use the song's own startOffset.
+   */
+  offset?: number;
   /** Wrong guesses and skips, oldest first. A winning guess isn't listed. */
   attempts: Attempt[];
 };
@@ -43,6 +48,7 @@ export type RoundOptions = {
   /** Chapter index to start on (the "starting clip" setting). */
   firstChapter?: number;
   lastChapter?: number;
+  offset?: number;
 };
 
 function clamp(n: number, min: number, max: number): number {
@@ -59,7 +65,13 @@ export function newRound(songId: string, options: RoundOptions = {}): RoundState
     firstChapter,
     lastChapter,
     attempts: [],
+    ...(options.offset === undefined ? {} : { offset: Math.max(0, options.offset) }),
   };
+}
+
+/** Nothing has happened yet: no clip played, no guess or skip. */
+export function isFresh(state: RoundState): boolean {
+  return state.status === 'idle' && state.attempts.length === 0;
 }
 
 export function isOver(state: RoundState): boolean {
@@ -129,6 +141,8 @@ export function isRoundState(value: unknown): value is RoundState {
     chapterOk(r.lastChapter) &&
     (r.firstChapter as number) <= (r.chapter as number) &&
     (r.chapter as number) <= (r.lastChapter as number) &&
+    (r.offset === undefined ||
+      (typeof r.offset === 'number' && Number.isFinite(r.offset) && r.offset >= 0)) &&
     Array.isArray(r.attempts) &&
     r.attempts.every(
       (a: unknown) =>
