@@ -8,7 +8,7 @@
     "year": 1937,
     "category": "animated",
     "tier": 1,
-    "searchHint": "Heigh-Ho Snow White and the Seven Dwarfs",
+    "searchHint": "Heigh-Ho The Dwarf Chorus",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -86,7 +86,7 @@
     "year": 1941,
     "category": "animated",
     "tier": 2,
-    "searchHint": "Baby Mine Dumbo",
+    "searchHint": "Baby Mine Betty Noyes",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -99,7 +99,7 @@
     "year": 1941,
     "category": "animated",
     "tier": 2,
-    "searchHint": "Pink Elephants on Parade Dumbo",
+    "searchHint": "Pink Elephants on Parade Disney Chorus",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -138,7 +138,7 @@
     "year": 1950,
     "category": "animated",
     "tier": 2,
-    "searchHint": "So This Is Love Cinderella",
+    "searchHint": "So This Is Love Ilene Woods",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -151,7 +151,7 @@
     "year": 1951,
     "category": "animated",
     "tier": 2,
-    "searchHint": "The Unbirthday Song Alice in Wonderland",
+    "searchHint": "The Unbirthday Song Ed Wynn",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -177,7 +177,7 @@
     "year": 1955,
     "category": "animated",
     "tier": 2,
-    "searchHint": "Bella Notte Lady and the Tramp",
+    "searchHint": "Bella Notte George Givot",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -307,7 +307,7 @@
     "year": 1973,
     "category": "animated",
     "tier": 3,
-    "searchHint": "The Phony King of England Robin Hood",
+    "searchHint": "The Phony King of England Phil Harris",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -333,7 +333,7 @@
     "year": 1977,
     "category": "animated",
     "tier": 2,
-    "searchHint": "Winnie the Pooh The Many Adventures of Winnie the Pooh",
+    "searchHint": "Winnie the Pooh Disney Studio Chorus",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -359,7 +359,7 @@
     "year": 1977,
     "category": "animated",
     "tier": 3,
-    "searchHint": "Heffalumps and Woozles The Many Adventures of Winnie the Pooh",
+    "searchHint": "Heffalumps and Woozles Disney Chorus",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -606,7 +606,7 @@
     "year": 1993,
     "category": "animated",
     "tier": 1,
-    "searchHint": "This Is Halloween The Nightmare Before Christmas",
+    "searchHint": "This Is Halloween Citizens of Halloween",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -658,7 +658,7 @@
     "year": 1994,
     "category": "animated",
     "tier": 1,
-    "searchHint": "I Just Can't Wait to Be King The Lion King",
+    "searchHint": "I Just Can't Wait to Be King Jason Weaver",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -860,13 +860,13 @@
   {
     "id": "the-gospel-truth-1997",
     "title": "The Gospel Truth",
-    "aliases": [],
+    "aliases": ["The Gospel Truth I"],
     "movie": "Hercules",
     "movieAliases": [],
     "year": 1997,
     "category": "animated",
     "tier": 3,
-    "searchHint": "The Gospel Truth Hercules",
+    "searchHint": "The Gospel Truth Cheryl Freeman",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -1718,7 +1718,7 @@
   {
     "id": "nemo-egg-main-title-2003",
     "title": "Nemo Egg (Main Title)",
-    "aliases": ["Nemo Egg"],
+    "aliases": ["Nemo Egg", "Main Title: Nemo Egg"],
     "movie": "Finding Nemo",
     "movieAliases": [],
     "year": 2003,
@@ -2153,7 +2153,7 @@
     "year": 2006,
     "category": "channel",
     "tier": 1,
-    "searchHint": "Start of Something New High School Musical",
+    "searchHint": "Start of Something New Troy Gabriella",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -2192,7 +2192,7 @@
     "year": 2006,
     "category": "channel",
     "tier": 2,
-    "searchHint": "Get'cha Head in the Game High School Musical",
+    "searchHint": "Get'cha Head in the Game Troy",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -2621,7 +2621,7 @@
     "year": 2018,
     "category": "channel",
     "tier": 2,
-    "searchHint": "BAMM Zombies",
+    "searchHint": "BAMM Milo Manheim",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -2784,7 +2784,7 @@
   {
     "id": "everything-is-not-what-it-seems-2007",
     "title": "Everything Is Not What It Seems",
-    "aliases": [],
+    "aliases": ["Everything Is Not As It Seems"],
     "movie": "Wizards of Waverly Place",
     "movieAliases": [],
     "year": 2007,
@@ -2920,7 +2920,7 @@
     "year": 1964,
     "category": "live-stage",
     "tier": 3,
-    "searchHint": "I Love to Laugh Mary Poppins",
+    "searchHint": "I Love to Laugh Ed Wynn",
     "itunesTrackId": null,
     "startOffset": 0
   },
@@ -2985,7 +2985,7 @@
     "year": 1971,
     "category": "live-stage",
     "tier": 3,
-    "searchHint": "The Beautiful Briny Bedknobs and Broomsticks",
+    "searchHint": "The Beautiful Briny David Tomlinson",
     "itunesTrackId": null,
     "startOffset": 0
   },
