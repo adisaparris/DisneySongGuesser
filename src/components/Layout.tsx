@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { APP_NAME, FOOTER_DISCLAIMER } from '../config';
 import './Layout.css';
 
@@ -10,6 +10,12 @@ export default function Layout() {
         <h1 className="app-title">
           <Link to="/">{APP_NAME}</Link>
         </h1>
+        <nav className="app-nav" aria-label="Modes">
+          <NavLink to="/" end>
+            Unlimited
+          </NavLink>
+          <NavLink to="/daily">Daily Song</NavLink>
+        </nav>
       </header>
       <main className="app-main">
         <Outlet />
