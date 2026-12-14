@@ -17,6 +17,7 @@ export type ItunesTrack = {
   trackViewUrl?: string;
   artworkUrl100?: string;
   releaseDate?: string;
+  trackTimeMillis?: number;
 };
 
 export type Scored = {
@@ -24,6 +25,8 @@ export type Scored = {
   score: number;
   titleScore: number;
   movieInAlbum: boolean;
+  /** The track name says "(From "Movie")", as compilations do. Weaker than the album: covers do it too. */
+  movieInTitle: boolean;
   /** Share of the hint's extra words (performer, "Broadway"…) found on the track; null if none. */
   hintMatch: number | null;
   altTake: string | null;
@@ -76,6 +79,39 @@ const REJECT_WORDS = [
   'acapella',
   'jazz',
   'string quartet',
+  'ballet',
+  // Foreign-language soundtrack editions.
+  'hebrew',
+  'spanish',
+  'espanol',
+  'castellano',
+  'latino',
+  'french',
+  'francais',
+  'german',
+  'deutsch',
+  'italian',
+  'italiano',
+  'japanese',
+  'portuguese',
+  'brazilian',
+  'dutch',
+  'polish',
+  'swedish',
+  'norwegian',
+  'danish',
+  'finnish',
+  'mandarin',
+  'cantonese',
+  'korean',
+  'russian',
+  'turkish',
+  'arabic',
+  'hindi',
+  'banda sonora',
+  'bande originale',
+  'colonna sonora',
+  'trilha sonora',
 ];
 
 /** Alternate takes of the right song: allowed, but never a confident pick. */
@@ -94,9 +130,22 @@ const ALT_TAKE_WORDS = [
   'single version',
   'radio edit',
   'extended',
-  'spanish version',
-  'en espanol',
+  'inspired by',
+  're recording',
+  're recorded',
+  'compilation',
 ];
+
+/** "(Soundtrack Version)" and the like are the film recording; any other "… Version" is not. */
+const NEUTRAL_VERSION =
+  /\b(soundtrack|film|movie|original|album|motion picture|tv|series) version\b/;
+/** Singles and EPs: tie-ins or covers unless they're by the hinted performer around the film's release. */
+const SINGLE_PATTERN = /\s-\s(single|ep)$/i;
+const SAME_RECORDING_MS = 1500;
+/** Album notes that mean a different performance of the song. */
+const ALT_ALBUM_WORDS = ['live', 'concert', 'demo', 'demos'];
+/** Title-card labels that ride along in a track name without being a second cue. */
+const GENERIC_CUE = /^(main titles?|end titles?)$/;
 
 const SOUNDTRACK_PATTERN =
   /\b(soundtrack|original|motion picture|cast recording|music from|songs from|score)\b/;
@@ -114,6 +163,11 @@ const HINT_STOPWORDS = new Set([
   'soundtrack',
 ]);
 const AMBIGUITY_MARGIN = 0.1;
+/**
+ * A pick Apple dates this many years after the film may be a remake's recording
+ * (Dumbo 2019 for Dumbo 1941) unless it's by the performer the hint names.
+ */
+const LATE_RELEASE_YEARS = 15;
 
 function containsPhrase(haystack: string, phrase: string): boolean {
   return ` ${haystack} `.includes(` ${phrase} `);
@@ -174,7 +228,16 @@ function bestSimilarity(seedForms: string[], trackForms: string[]): number {
 function titleScore(seed: SeedSong, trackName: string): { score: number; combined: boolean } {
   const seedForms = [seed.title, baseTitle(seed.title), ...seed.aliases].map(normalize);
   const whole = bestSimilarity(seedForms, [trackName, baseTitle(trackName)].map(normalize));
-  const halves = baseTitle(trackName).split(/\s*\/\s*/);
+  const halves = baseTitle(trackName)
+    .split(/\s*\/\s*/)
+    .filter((h) => !GENERIC_CUE.test(normalize(h)));
+  if (halves.length === 1) {
+    // "The Gospel Truth I / Main Titles": one song plus a cue label.
+    return {
+      score: Math.max(whole, bestSimilarity(seedForms, [normalize(halves[0])])),
+      combined: false,
+    };
+  }
   if (halves.length < 2) return { score: whole, combined: false };
   const part = bestSimilarity(
     seedForms,
@@ -225,6 +288,7 @@ export function scoreTrack(seed: SeedSong, track: ItunesTrack): Scored {
     score: 0,
     titleScore: 0,
     movieInAlbum: false,
+    movieInTitle: false,
     hintMatch: null,
     altTake: null,
     combined: false,
@@ -262,28 +326,52 @@ export function scoreTrack(seed: SeedSong, track: ItunesTrack): Scored {
     return result;
   }
 
-  const album = normalize(track.collectionName ?? '');
-  result.movieInAlbum = [seed.movie, ...seed.movieAliases].some((m) =>
-    containsPhrase(album, normalize(m)),
-  );
-
   const extra = hintOnlyWords(seed);
   if (extra.length > 0) {
     const found = extra.filter((w) => containsPhrase(everything, w)).length;
     result.hintMatch = found / extra.length;
   }
 
+  const collection = track.collectionName ?? '';
+  const album = normalize(collection);
   const version = versionText(track.trackName);
+  const year = releaseYear(track);
+  // A single's album is named after the song: "Song (From "Movie") [Epic Version]".
+  const single =
+    SINGLE_PATTERN.test(collection) ||
+    normalize(baseTitle(collection)) === normalize(baseTitle(track.trackName));
+  const tieIn =
+    single &&
+    (year === null ||
+      Math.abs(year - seed.year) > 2 ||
+      (result.hintMatch !== null && result.hintMatch < 0.5));
+  const movies = [seed.movie, ...seed.movieAliases].map(normalize);
+  result.movieInAlbum = !tieIn && movies.some((m) => containsPhrase(album, m));
+  // Compilations name the film in the track instead: "Baby Mine (From "Dumbo")".
+  result.movieInTitle = !tieIn && movies.some((m) => containsPhrase(version, `from ${m}`));
+
   result.altTake =
     ALT_TAKE_WORDS.find((w) => containsPhrase(version, w) && !containsPhrase(asked, w)) ?? null;
+  const albumVersion = versionText(track.collectionName ?? '');
+  result.altTake ??=
+    ALT_ALBUM_WORDS.find((w) => containsPhrase(albumVersion, w) && !containsPhrase(asked, w)) ??
+    null;
+  if (
+    !result.altTake &&
+    containsPhrase(version, 'version') &&
+    !NEUTRAL_VERSION.test(version) &&
+    !containsPhrase(asked, 'version')
+  ) {
+    result.altTake = version;
+  }
 
   let score = result.titleScore;
-  if (result.movieInAlbum) score += 0.4;
+  if (result.movieInAlbum || result.movieInTitle) score += 0.4;
   if (SOUNDTRACK_PATTERN.test(album)) score += 0.1;
   if (result.hintMatch !== null) score += 0.4 * result.hintMatch;
   if (result.altTake) score -= 0.5;
-  if (result.combined) score -= 0.1; // A standalone track of the song is better.
-  const year = releaseYear(track);
+  // The preview may be the other cue, so a standalone track wins even from a later compilation.
+  if (result.combined) score -= 0.6;
   if (year !== null) {
     const diff = year - seed.year;
     if (Math.abs(diff) <= 1) score += 0.15;
@@ -293,6 +381,19 @@ export function scoreTrack(seed: SeedSong, track: ItunesTrack): Scored {
   }
   result.score = score;
   return result;
+}
+
+/** One recording on two albums: same title and (almost) the same length. */
+export function sameRecording(a: ItunesTrack, b: ItunesTrack): boolean {
+  if (!a.trackTimeMillis || !b.trackTimeMillis) return false;
+  return (
+    Math.abs(a.trackTimeMillis - b.trackTimeMillis) <= SAME_RECORDING_MS &&
+    normalize(baseTitle(a.trackName)) === normalize(baseTitle(b.trackName))
+  );
+}
+
+function namesMovie(s: Scored): boolean {
+  return s.movieInAlbum || s.movieInTitle;
 }
 
 function describe(track: ItunesTrack): string {
@@ -305,23 +406,50 @@ export function pickTrack(seed: SeedSong, candidates: ItunesTrack[]): Pick {
   const scored = unique.map((c) => scoreTrack(seed, c));
   const ranked = scored.filter((s) => !s.rejected).sort((a, b) => b.score - a.score);
   const rejected = scored.filter((s) => s.rejected);
-  const best = ranked[0] ?? null;
-  if (!best) return { best, confidence: 'low', reasons: ['no usable match'], ranked, rejected };
+  if (ranked.length === 0)
+    return { best: null, confidence: 'low', reasons: ['no usable match'], ranked, rejected };
+  // Never fall back to a stranger's version: the pick must be on an album named
+  // after the movie, or be by the performer the hint names. "(From "Movie")" in
+  // the track name isn't enough on its own, since cover albums say it too.
+  const best =
+    ranked.find((s) => s.movieInAlbum || (s.hintMatch !== null && s.hintMatch >= 0.5)) ?? null;
+  if (!best) {
+    return {
+      best: null,
+      confidence: 'low',
+      reasons: ['only versions that are neither on a soundtrack album nor by the hinted performer'],
+      ranked,
+      rejected,
+    };
+  }
 
   const reasons: string[] = [];
   if (best.titleScore < 0.95) reasons.push(`title differs: ${describe(best.track)}`);
-  if (!best.movieInAlbum)
+  if (!namesMovie(best))
     reasons.push(`album doesn't name the movie: "${best.track.collectionName ?? '?'}"`);
   if (best.altTake) reasons.push(`alternate take (${best.altTake})`);
   if (best.combined) reasons.push(`combined track, the preview may be the other half`);
   if (best.hintMatch !== null && best.hintMatch < 0.5) {
     reasons.push(`performer in the search hint not found (got ${best.track.artistName})`);
   }
+  const year = releaseYear(best.track);
+  if (
+    year !== null &&
+    year - seed.year > LATE_RELEASE_YEARS &&
+    !(best.hintMatch !== null && best.hintMatch >= 0.5)
+  ) {
+    reasons.push(
+      `Apple dates it ${year}, ${year - seed.year} years after the film: a remake or re-recording?`,
+    );
+  }
   const rival = ranked.find(
     (s) =>
       s !== best &&
+      best.score - s.score < AMBIGUITY_MARGIN &&
+      (namesMovie(s) || !namesMovie(best)) &&
+      !s.altTake &&
       !samePerformer(s.track.artistName, best.track.artistName) &&
-      best.score - s.score < AMBIGUITY_MARGIN,
+      !sameRecording(s.track, best.track),
   );
   if (rival) reasons.push(`close call with ${describe(rival.track)}`);
 

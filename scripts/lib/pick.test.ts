@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { SeedSong } from '../../src/data/schema.ts';
-import { baseTitle, pickTrack, samePerformer, similarity, type ItunesTrack } from './pick.ts';
+import {
+  baseTitle,
+  pickTrack,
+  sameRecording,
+  samePerformer,
+  similarity,
+  type ItunesTrack,
+} from './pick.ts';
 
 function seed(overrides: Partial<SeedSong> = {}): SeedSong {
   return {
@@ -259,5 +266,273 @@ describe('samePerformer', () => {
 
   it('tells different performers apart', () => {
     expect(samePerformer('Angela Lansbury', 'Celine Dion & Peabo Bryson')).toBe(false);
+  });
+});
+
+describe('pickTrack: versions and covers', () => {
+  const hsm = seed({
+    title: 'Breaking Free',
+    movie: 'High School Musical',
+    year: 2006,
+    searchHint: 'Breaking Free High School Musical',
+  });
+  const album = 'High School Musical (Original Soundtrack)';
+
+  it('treats one recording credited two ways as the same, not a close call', () => {
+    const pick = pickTrack(hsm, [
+      track({
+        trackName: 'Breaking Free',
+        artistName: 'Troy & Gabriella',
+        collectionName: album,
+        releaseDate: '2006-01-10',
+        trackTimeMillis: 207000,
+      }),
+      track({
+        trackName: 'Breaking Free',
+        artistName: 'Drew Seeley & Vanessa Hudgens',
+        collectionName: album,
+        releaseDate: '2006-01-10',
+        trackTimeMillis: 207400,
+      }),
+    ]);
+    expect(pick.confidence).toBe('high');
+  });
+
+  it('counts a named version such as "(Sharpay Version)" as an alternate take', () => {
+    const pick = pickTrack(hsm, [
+      track({
+        trackName: 'Breaking Free (Sharpay Version)',
+        artistName: 'Sharpay',
+        collectionName: album,
+        releaseDate: '2006-01-10',
+      }),
+    ]);
+    expect(pick.reasons.join()).toMatch(/sharpay version/);
+  });
+
+  it('keeps "(Soundtrack Version)" as the film recording', () => {
+    const pick = pickTrack(hsm, [
+      track({
+        trackName: 'Breaking Free (Soundtrack Version)',
+        artistName: 'Troy & Gabriella',
+        collectionName: album,
+        releaseDate: '2006-01-10',
+      }),
+    ]);
+    expect(pick.confidence).toBe('high');
+  });
+
+  it('rejects foreign-language soundtrack editions', () => {
+    const pick = pickTrack(hsm, [
+      track({
+        trackName: 'Breaking Free',
+        artistName: 'Someone',
+        collectionName: 'High School Musical (Hebrew Original Soundtrack)',
+        releaseDate: '2006-01-10',
+      }),
+    ]);
+    expect(pick.best).toBeNull();
+    expect(pick.rejected[0].rejected).toBe('hebrew version');
+  });
+
+  it('does not count a much later "From the movie" single as a soundtrack', () => {
+    const pick = pickTrack(hsm, [
+      track({
+        trackName: 'Breaking Free (From "High School Musical")',
+        artistName: 'Some Band',
+        collectionName: 'Breaking Free (From "High School Musical") - Single',
+        releaseDate: '2022-05-01',
+      }),
+    ]);
+    expect(pick.best).toBeNull();
+  });
+
+  it('leaves a song out rather than pick a stranger’s version', () => {
+    const pick = pickTrack(seed({ searchHint: 'Under the Sea The Little Mermaid' }), [
+      track({ artistName: 'Some Band', collectionName: 'Ocean Songs', releaseDate: '1995-01-01' }),
+    ]);
+    expect(pick.best).toBeNull();
+    expect(pick.ranked).toHaveLength(1);
+  });
+
+  it('keeps a version by the hinted performer even off a soundtrack album', () => {
+    const pick = pickTrack(
+      seed({
+        title: 'Why Should I Worry?',
+        movie: 'Oliver & Company',
+        year: 1988,
+        searchHint: 'Why Should I Worry? Billy Joel',
+      }),
+      [
+        track({
+          trackName: 'Why Should I Worry',
+          artistName: 'Billy Joel',
+          collectionName: 'My Lives',
+          releaseDate: '2005-01-01',
+        }),
+      ],
+    );
+    expect(pick.best).not.toBeNull();
+    expect(pick.confidence).toBe('low');
+  });
+});
+
+describe('sameRecording', () => {
+  it('needs the same title and nearly the same length', () => {
+    const a = track({ trackName: 'Let It Go', trackTimeMillis: 224000 });
+    expect(
+      sameRecording(a, track({ trackName: 'Let It Go (From "Frozen")', trackTimeMillis: 224900 })),
+    ).toBe(true);
+    expect(sameRecording(a, track({ trackName: 'Let It Go', trackTimeMillis: 240000 }))).toBe(
+      false,
+    );
+    expect(sameRecording(a, track({ trackName: 'Let It Go', trackTimeMillis: undefined }))).toBe(
+      false,
+    );
+  });
+});
+
+describe('pickTrack: cue labels and live albums', () => {
+  it('treats "Song I / Main Titles" as one song, not a combined track', () => {
+    const s = seed({
+      title: 'The Gospel Truth',
+      aliases: ['The Gospel Truth I'],
+      movie: 'Hercules',
+      year: 1997,
+      searchHint: 'The Gospel Truth Hercules',
+    });
+    const album = 'Hercules (Original Motion Picture Soundtrack)';
+    const first = track({
+      trackName: 'The Gospel Truth I / Main Titles - Hercules',
+      artistName: 'The Muses',
+      collectionName: album,
+      releaseDate: '1997-05-27',
+    });
+    const second = track({
+      trackName: 'The Gospel Truth II',
+      artistName: 'Roz Ryan',
+      collectionName: album,
+      releaseDate: '1997-05-27',
+    });
+    const pick = pickTrack(s, [second, first]);
+    expect(pick.best?.track).toBe(first);
+    expect(pick.reasons.join()).not.toMatch(/combined/);
+  });
+
+  it('counts a live concert album as an alternate take', () => {
+    const s = seed({
+      title: 'Breaking Free',
+      movie: 'High School Musical',
+      year: 2006,
+      searchHint: 'Breaking Free High School Musical',
+    });
+    const live = track({
+      trackName: 'Breaking Free',
+      artistName: 'Drew Seeley & Vanessa Hudgens',
+      collectionName: 'High School Musical - The Concert (Live)',
+      releaseDate: '2007-01-01',
+    });
+    expect(pickTrack(s, [live]).best?.altTake).toBe('live');
+  });
+});
+
+describe('pickTrack: compilations and remakes', () => {
+  const dumbo = seed({
+    id: 'baby-mine-1941',
+    title: 'Baby Mine',
+    movie: 'Dumbo',
+    year: 1941,
+    searchHint: 'Baby Mine Betty Noyes',
+  });
+
+  it('counts (From "Movie") in the track name as naming the movie', () => {
+    const original = track({
+      trackName: 'Baby Mine (From "Dumbo")',
+      artistName: 'Betty Noyes',
+      collectionName: 'Favorite Songs Collection',
+      releaseDate: '2005-01-01',
+    });
+    const remake = track({
+      trackName: 'Baby Mine',
+      artistName: 'Someone Else',
+      collectionName: 'Dumbo (Original Motion Picture Soundtrack)',
+      releaseDate: '2019-03-29',
+    });
+    const pick = pickTrack(dumbo, [remake, original]);
+    expect(pick.best?.track).toBe(original);
+    expect(pick.best?.movieInTitle).toBe(true);
+    expect(pick.confidence).toBe('high');
+  });
+
+  it('flags a pick dated long after the film when the hinted performer is missing', () => {
+    const remake = track({
+      trackName: 'Baby Mine',
+      artistName: 'Someone Else',
+      collectionName: 'Dumbo (Original Motion Picture Soundtrack)',
+      releaseDate: '2019-03-29',
+    });
+    const pick = pickTrack(dumbo, [remake]);
+    expect(pick.best?.track).toBe(remake);
+    expect(pick.confidence).toBe('low');
+    expect(pick.reasons.join()).toMatch(/78 years after the film/);
+  });
+
+  it('does not take a cover just because its title names the movie', () => {
+    const cover = track({
+      trackName: 'Baby Mine (From "Dumbo")',
+      artistName: 'Soundalike Singers',
+      collectionName: 'Movie Hits Vol. 3',
+      releaseDate: '2012-01-01',
+    });
+    expect(pickTrack(dumbo, [cover]).best).toBeNull();
+  });
+
+  it('prefers a standalone track on a later compilation over a combined cue', () => {
+    const cue = track({
+      trackName: "Dumbo's Sadness / Baby Mine",
+      artistName: 'Betty Noyes',
+      collectionName: 'Dumbo (Original Motion Picture Soundtrack)',
+      releaseDate: '1941-10-23',
+    });
+    const standalone = track({
+      trackName: 'Baby Mine (From "Dumbo")',
+      artistName: 'Betty Noyes',
+      collectionName: 'Favorite Songs Collection',
+      releaseDate: '2005-01-01',
+    });
+    expect(pickTrack(dumbo, [cue, standalone]).best?.track).toBe(standalone);
+  });
+
+  it('does not count a same-year single by someone other than the hinted performer', () => {
+    const s = seed({
+      title: 'Steal the Show',
+      movie: 'Elemental',
+      year: 2023,
+      category: 'pixar',
+      searchHint: 'Steal the Show Lauv',
+    });
+    const tieIn = track({
+      trackName: 'Steal the Show (From "Elemental") [Epic Version]',
+      artistName: 'Someone Else',
+      collectionName: 'Steal the Show (From "Elemental") [Epic Version]',
+      releaseDate: '2023-07-01',
+    });
+    expect(pickTrack(s, [tieIn]).best).toBeNull();
+  });
+
+  it('counts a re-recording as an alternate take', () => {
+    const s = seed({
+      title: 'Bella Notte',
+      movie: 'Lady and the Tramp',
+      year: 1955,
+      searchHint: 'Bella Notte Lady and the Tramp',
+    });
+    const rerecord = track({
+      trackName: 'Bella Notte (1962 Re-Recording)',
+      artistName: 'A Singer',
+      collectionName: 'Lady and the Tramp (All the Songs from the Film)',
+      releaseDate: '1955-06-16',
+    });
+    expect(pickTrack(s, [rerecord]).best?.altTake).toBe('re recording');
   });
 });

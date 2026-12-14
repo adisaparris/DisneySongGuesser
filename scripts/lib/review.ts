@@ -11,7 +11,7 @@ export type Outcome = {
   song: Song | null;
 };
 
-/** Years further apart than this are listed for a check. */
+/** Confident picks whose Apple year is further than this from the seed's are listed for information. */
 export const YEAR_TOLERANCE = 1;
 
 /** Escapes characters that would turn into Markdown formatting. */
@@ -49,6 +49,7 @@ function others(pick: Pick, exclude: Scored | null, limit: number): string[] {
 
 export function yearMismatch(outcome: Outcome): number | null {
   if (outcome.pinned || !outcome.song || !outcome.pick.best) return null;
+  if (outcome.pick.confidence === 'low') return null; // Already listed for a check.
   const apple = releaseYear(outcome.pick.best.track);
   if (apple === null || Math.abs(apple - outcome.seed.year) <= YEAR_TOLERANCE) return null;
   return apple;
@@ -59,7 +60,7 @@ export function renderReview(outcomes: Outcome[]): string {
   const unsure = outcomes.filter((o) => o.song && !o.pinned && o.pick.confidence === 'low');
   const years = outcomes.filter((o) => yearMismatch(o) !== null);
   const resolved = outcomes.length - missing.length;
-  const flagged = new Set([...missing, ...unsure, ...years].map((o) => o.seed.id)).size;
+  const flagged = missing.length + unsure.length;
 
   const lines: string[] = [
     '# Song review',
@@ -95,13 +96,13 @@ export function renderReview(outcomes: Outcome[]): string {
   }
   if (unsure.length) lines.push('');
 
-  lines.push(`## Year differs from Apple’s release date (${years.length})`, '');
+  lines.push(`## For information: Apple’s year differs (${years.length})`, '');
   if (years.length === 0) {
     lines.push('None.', '');
   } else {
     lines.push(
-      'Usually a reissue date, which is fine. Check the seed year if Apple’s is earlier, or if the',
-      'album looks like the wrong one.',
+      'Confident picks whose album Apple dates differently from the seed. Nothing to fix: it’s',
+      'usually a reissue date or a quirk in Apple’s data. Not counted in “to check” above.',
       '',
       '| Song | Seed | Apple | Album |',
       '| --- | --- | --- | --- |',

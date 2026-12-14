@@ -72,6 +72,7 @@ async function resolvePinned(client: ItunesClient, seed: SeedSong): Promise<Outc
       score: 1,
       titleScore: 1,
       movieInAlbum: true,
+      movieInTitle: false,
       hintMatch: null,
       altTake: null,
       combined: false,
@@ -150,7 +151,7 @@ async function main() {
       `(${client.requests} iTunes requests, the rest from cache).`,
   );
   console.log(
-    `data/review.md: ${missing} no match, ${unsure} low confidence, ${years} year differences.`,
+    `data/review.md: ${missing} no match, ${unsure} low confidence (${years} year differences for information).`,
   );
 }
 
