@@ -39,8 +39,9 @@
 
 .app-nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-5);
+  gap: var(--space-1) var(--space-5);
   margin-top: var(--space-3);
 }
 

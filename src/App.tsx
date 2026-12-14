@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import Layout from './components/Layout';
 import Daily from './routes/Daily';
+import GuessTheMovie from './routes/GuessTheMovie';
 import NotFound from './routes/NotFound';
 import Unlimited from './routes/Unlimited';
 import SpikePage from './spike/SpikePage';
@@ -16,6 +17,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Unlimited />} />
           <Route path="daily" element={<Daily />} />
+          <Route path="movie" element={<GuessTheMovie />} />
           <Route path="spike" element={<SpikePage />} />
           <Route path="*" element={<NotFound />} />
         </Route>

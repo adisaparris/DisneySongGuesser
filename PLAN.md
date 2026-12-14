@@ -230,7 +230,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 - **Done when:** the daily song changes at midnight Central and a refresh can't replay it.
 
 ### Phase 5: Guess the Movie
-- [ ] Movie autocomplete, movie answer matching including the remake cases, and a separate streak
+- [x] Movie autocomplete, movie answer matching including the remake cases, and a separate streak
 
 ### Phase 6: Challenge links
 - [ ] Encode and decode in `challenge.ts`, with unit tests that round-trip the data

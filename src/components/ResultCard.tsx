@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { LADDER } from '../config';
 import type { Song } from '../data/schema';
 import { chapterName, formatSeconds } from '../game/ladder';
+import type { AnswerKind } from '../game/match';
 import type { RoundState } from '../game/round';
 import AttemptList from './AttemptList';
 import './ResultCard.css';
@@ -16,6 +17,8 @@ type Props = {
   onTogglePreview: () => void;
   /** Unlimited moves on to the next song; Daily has no next song. */
   onNext?: () => void;
+  /** What the player was naming: it leads the reveal. */
+  answer?: AnswerKind;
 };
 
 /** The reveal: title, movie, year and artwork, the full preview, and a link to Apple Music. */
@@ -26,6 +29,7 @@ export default function ResultCard({
   ready,
   onTogglePreview,
   onNext,
+  answer = 'song',
 }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [artFailed, setArtFailed] = useState(false);
@@ -56,10 +60,10 @@ export default function ResultCard({
         )}
         <div className="result__text">
           <h2 id="result-title" className="result__title" ref={headingRef} tabIndex={-1}>
-            {song.title}
+            {answer === 'movie' ? song.movie : song.title}
           </h2>
           <p className="result__movie">
-            {song.movie} · {song.year}
+            {answer === 'movie' ? `“${song.title}”` : song.movie} · {song.year}
           </p>
         </div>
       </div>

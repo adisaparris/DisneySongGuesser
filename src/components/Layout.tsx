@@ -15,6 +15,7 @@ export default function Layout() {
             Unlimited
           </NavLink>
           <NavLink to="/daily">Daily Song</NavLink>
+          <NavLink to="/movie">Guess the Movie</NavLink>
         </nav>
       </header>
       <main className="app-main">
