@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalize } from './match';
+import { isCorrect, normalize } from './match';
 
 describe('normalize', () => {
   it('lowercases and trims', () => {
@@ -38,5 +38,32 @@ describe('normalize', () => {
 
   it('makes remake titles compare equal', () => {
     expect(normalize('Beauty and the Beast')).toBe(normalize('beauty & the beast'));
+  });
+});
+
+describe('isCorrect', () => {
+  const song = { title: 'Hakuna Matata', aliases: ['Hakuna Mata'] };
+
+  it('accepts the title however it is typed', () => {
+    expect(isCorrect('hakuna matata', song)).toBe(true);
+    expect(isCorrect('  HAKUNA-MATATA! ', song)).toBe(true);
+  });
+
+  it('accepts an alias', () => {
+    expect(isCorrect('Hakuna Mata', song)).toBe(true);
+  });
+
+  it('rejects other titles, partial titles and empty guesses', () => {
+    expect(isCorrect('Hakuna', song)).toBe(false);
+    expect(isCorrect('Circle of Life', song)).toBe(false);
+    expect(isCorrect('   ', song)).toBe(false);
+  });
+
+  it('ignores a leading "the", accents and "&"', () => {
+    expect(isCorrect('Bare Necessities', { title: 'The Bare Necessities', aliases: [] })).toBe(
+      true,
+    );
+    expect(isCorrect('Proud Corazon', { title: 'Proud Corazón', aliases: [] })).toBe(true);
+    expect(isCorrect('Rock and Roll', { title: 'Rock & Roll', aliases: [] })).toBe(true);
   });
 });

@@ -1,0 +1,81 @@
+import { useEffect, useRef, useState } from 'react';
+import { LADDER } from '../config';
+import type { Song } from '../data/schema';
+import { chapterName, formatSeconds } from '../game/ladder';
+import type { RoundState } from '../game/round';
+import AttemptList from './AttemptList';
+import './ResultCard.css';
+
+type Props = {
+  song: Song;
+  round: RoundState;
+  /** The full preview is playing. */
+  playing: boolean;
+  /** The preview is loaded and can be played. */
+  ready: boolean;
+  onTogglePreview: () => void;
+  onNext: () => void;
+};
+
+/** The reveal: title, movie, year and artwork, the full preview, and a link to Apple Music. */
+export default function ResultCard({
+  song,
+  round,
+  playing,
+  ready,
+  onTogglePreview,
+  onNext,
+}: Props) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const [artFailed, setArtFailed] = useState(false);
+  const won = round.status === 'won';
+
+  // The guess box has gone, so move focus to the answer for keyboard and screen-reader users.
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  return (
+    <section className="result" aria-labelledby="result-title">
+      <p className={`result__verdict result__verdict--${won ? 'won' : 'lost'}`}>
+        {won
+          ? `Named in ${chapterName(round.chapter)} · ${formatSeconds(LADDER[round.chapter])}`
+          : 'Not this time. The song was…'}
+      </p>
+      <div className="result__body">
+        {song.artworkUrl && !artFailed && (
+          <img
+            className="result__art"
+            src={song.artworkUrl}
+            alt=""
+            width={240}
+            height={240}
+            onError={() => setArtFailed(true)}
+          />
+        )}
+        <div className="result__text">
+          <h2 id="result-title" className="result__title" ref={headingRef} tabIndex={-1}>
+            {song.title}
+          </h2>
+          <p className="result__movie">
+            {song.movie} · {song.year}
+          </p>
+        </div>
+      </div>
+      <AttemptList attempts={round.attempts} />
+      <div className="result__actions">
+        <button type="button" className="button" onClick={onTogglePreview} disabled={!ready}>
+          <span aria-hidden="true">{playing ? '■' : '▶'}</span>
+          {playing ? 'Stop' : 'Play the preview'}
+        </button>
+        <a className="button" href={song.appleMusicUrl} target="_blank" rel="noopener noreferrer">
+          Open in Apple Music
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <button type="button" className="button button--primary" onClick={onNext}>
+          Next song <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+  );
+}
