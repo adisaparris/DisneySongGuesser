@@ -214,7 +214,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 - [x] Build the round state machine: idle → playing → guessing → won or lost
 - [ ] Build the GuessBox with Fuse.js fuzzy autocomplete. Keyboard: Space plays, Enter guesses, S skips.
 - [ ] Add skipping, the chapter ladder, the result page, Next song, the shuffle bag and the streak
-- [ ] Write `storage.ts` with versioned keys
+- [x] Write `storage.ts` with versioned keys
 - **Done when:** you can play unlimited rounds and the streak survives a page refresh.
 
 ### Phase 3: Settings & filters
