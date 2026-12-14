@@ -6,6 +6,7 @@
 
 html {
   color-scheme: light;
+  accent-color: var(--color-ink-soft);
 }
 
 body {
