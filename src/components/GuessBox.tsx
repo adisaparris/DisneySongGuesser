@@ -28,7 +28,8 @@ const WORDING: Record<AnswerKind, { label: string; placeholder: string; list: st
 };
 
 /**
- * The guess input: an ARIA combobox with a fuzzy list of every title.
+ * The guess input: an ARIA combobox with a fuzzy list of every title (and,
+ * when naming a song, every song of a movie whose name is typed).
  * Arrow keys move through the list (the top match starts highlighted) and
  * Enter guesses the highlighted title. Tapping a title fills the box, so a
  * mis-tap doesn't cost a chapter; "Guess" then submits it.
@@ -76,7 +77,10 @@ export default function GuessBox({ suggest, onGuess, onPlay, autoFocus, answer =
           return;
         }
         const step = e.key === 'ArrowDown' ? 1 : -1;
-        setActive((activeIndex + step + suggestions.length) % suggestions.length);
+        const next = (activeIndex + step + suggestions.length) % suggestions.length;
+        setActive(next);
+        // The list scrolls past about five lines, so keep the highlighted one in view.
+        document.getElementById(optionId(next))?.scrollIntoView({ block: 'nearest' });
         return;
       }
       case 'Enter':
@@ -150,7 +154,11 @@ export default function GuessBox({ suggest, onGuess, onPlay, autoFocus, answer =
               className="guess-box__option"
               // Keep focus in the input so the list doesn't close before the click lands.
               onMouseDown={(e) => e.preventDefault()}
-              onMouseEnter={() => setActive(i)}
+              // Only a real move picks an option: arrowing scrolls the list and the page, sliding
+              // options under a resting pointer, and that mustn't steal the keyboard's choice.
+              onMouseMove={(e) => {
+                if (e.movementX !== 0 || e.movementY !== 0) setActive(i);
+              }}
               onClick={() => choose(s.title)}
             >
               <span className="guess-box__title">{s.title}</span>

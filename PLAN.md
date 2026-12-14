@@ -38,7 +38,7 @@ A fan-made Disney song-guessing game with a storybook look, inspired by [SongSpo
 The reveal ladder comes from SongSpot and has 5 steps, called chapters: **0.1 s → 0.5 s → 2 s → 8 s → 15 s**.
 
 1. The player taps ▶ to hear the clip at its current length and can replay it as often as they like.
-2. They type a guess and pick from an autocomplete list, then submit. The list holds every title in the full pool, so it doesn't reveal which category the song is from.
+2. They type a guess and pick from an autocomplete list, then submit. The list holds every title in the full pool, so it doesn't reveal which category the song is from. Typing a movie's name also lists that movie's songs, for players who know the film but not the title.
 3. A wrong guess or a skip moves to the next chapter and a longer clip. A correct guess wins the round. Missing at 15 s loses it.
 4. The result page shows the title, movie, year and artwork. The player can hear the full 30-second preview, open the song in Apple Music, go to the next song, or challenge a friend.
 
