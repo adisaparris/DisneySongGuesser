@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "songs:resolve": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/resolve-songs.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
