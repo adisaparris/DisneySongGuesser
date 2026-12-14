@@ -6,8 +6,9 @@
  *
  * Days already in daily.json are kept, so rerunning (say, after adding songs)
  * only adds days at the end. See scripts/lib/schedule.ts for the rules.
- * Run it again before the schedule runs out. It never prints song titles, so
- * it doesn't spoil upcoming days.
+ * .github/workflows/refresh-daily.yml runs it on the 1st of each month and
+ * deploys, so the schedule always runs about a year ahead. It never prints
+ * song titles, so it doesn't spoil upcoming days.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
