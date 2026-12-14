@@ -1,5 +1,6 @@
 import { clipPlayer } from '../audio/ClipPlayer';
 import { chapterName, formatSeconds, skipGain } from '../game/ladder';
+import type { AnswerKind } from '../game/match';
 import { clipSeconds, type RoundState } from '../game/round';
 import type { Suggestion } from '../game/suggest';
 import AttemptList from './AttemptList';
@@ -22,6 +23,8 @@ type Props = {
   onPlay: () => void;
   onGuess: (text: string) => void;
   onSkip: () => void;
+  /** What the player is naming. */
+  answer?: AnswerKind;
 };
 
 /** A round in progress: the chapter ribbon, the play button, the guess box and skipping. */
@@ -33,10 +36,14 @@ export default function RoundStage({
   onPlay,
   onGuess,
   onSkip,
+  answer = 'song',
 }: Props) {
   const gain = skipGain(round);
   return (
-    <section className="round" aria-label="Name this song">
+    <section
+      className="round"
+      aria-label={answer === 'movie' ? 'Name the movie or show' : 'Name this song'}
+    >
       <ChapterRibbon round={round} getElapsed={getElapsed} />
       <div className="round__stage">
         <p className="round__chapter">{chapterName(round.chapter)}</p>
@@ -61,6 +68,7 @@ export default function RoundStage({
         onGuess={onGuess}
         onPlay={onPlay}
         autoFocus={FINE_POINTER}
+        answer={answer}
       />
       <div className="round__actions">
         <button type="button" className="button" onClick={onSkip}>

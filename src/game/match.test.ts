@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { isCorrect, normalize } from './match';
+import type { Song } from '../data/schema';
+import { baseMovieTitle, isCorrect, isMovieCorrect, normalize } from './match';
 
 describe('normalize', () => {
   it('lowercases and trims', () => {
@@ -65,5 +67,62 @@ describe('isCorrect', () => {
     );
     expect(isCorrect('Proud Corazon', { title: 'Proud Corazón', aliases: [] })).toBe(true);
     expect(isCorrect('Rock and Roll', { title: 'Rock & Roll', aliases: [] })).toBe(true);
+  });
+});
+
+describe('isMovieCorrect', () => {
+  const songs = JSON.parse(
+    readFileSync(new URL('../../public/data/songs.json', import.meta.url), 'utf8'),
+  ) as Song[];
+  const song = (id: string) => {
+    const s = songs.find((x) => x.id === id);
+    if (!s) throw new Error(`No song ${id}`);
+    return s;
+  };
+
+  it('drops a trailing qualifier from a title', () => {
+    expect(baseMovieTitle('Aladdin (Broadway)')).toBe('Aladdin');
+    expect(baseMovieTitle('Frozen II')).toBe('Frozen II');
+    expect(baseMovieTitle('(Untitled)')).toBe('(Untitled)');
+  });
+
+  it('accepts the title however it is typed, and its aliases', () => {
+    const tiggers = song('the-wonderful-thing-about-tiggers-1977');
+    expect(isMovieCorrect('the many adventures of winnie the pooh', tiggers)).toBe(true);
+    expect(isMovieCorrect('Winnie the Pooh', tiggers)).toBe(true);
+    expect(isMovieCorrect('HSM 2', song('bet-on-it-2007'))).toBe(true);
+    expect(isMovieCorrect('101 Dalmatians', song('cruella-de-vil-1961'))).toBe(true);
+    expect(isMovieCorrect('Wall-E', song('down-to-earth-2008'))).toBe(true);
+  });
+
+  it('treats remakes and stage versions as the same answer', () => {
+    for (const id of ['belle-1991', 'evermore-2017', 'if-i-cant-love-her-1994']) {
+      expect(isMovieCorrect('Beauty and the Beast', song(id)), id).toBe(true);
+      expect(isMovieCorrect('beauty & the beast', song(id)), id).toBe(true);
+      expect(isMovieCorrect('Beauty and the Beast (Broadway)', song(id)), id).toBe(true);
+    }
+    expect(isMovieCorrect('Aladdin', song('speechless-2019'))).toBe(true);
+    expect(isMovieCorrect('The Lion King', song('shadowland-1997'))).toBe(true);
+    expect(isMovieCorrect('Lion King', song('circle-of-life-1994'))).toBe(true);
+    expect(isMovieCorrect('Frozen (Broadway)', song('let-it-go-2013'))).toBe(true);
+  });
+
+  it('keeps sequels and spin-offs apart', () => {
+    expect(isMovieCorrect('The Lion King', song('he-lives-in-you-1998'))).toBe(false);
+    expect(isMovieCorrect('The Lion King 2', song('he-lives-in-you-1998'))).toBe(true);
+    expect(isMovieCorrect('Frozen', song('into-the-unknown-2019'))).toBe(false);
+    expect(isMovieCorrect('Frozen 2', song('into-the-unknown-2019'))).toBe(true);
+    expect(isMovieCorrect('High School Musical', song('bet-on-it-2007'))).toBe(false);
+  });
+
+  it('rejects other movies, partial titles and empty guesses', () => {
+    expect(isMovieCorrect('Beauty', song('belle-1991'))).toBe(false);
+    expect(isMovieCorrect('Sleeping Beauty', song('belle-1991'))).toBe(false);
+    expect(isMovieCorrect('  ', song('belle-1991'))).toBe(false);
+    expect(isMovieCorrect('()', song('belle-1991'))).toBe(false);
+  });
+
+  it('accepts every song’s own movie title', () => {
+    for (const s of songs) expect(isMovieCorrect(s.movie, s), s.id).toBe(true);
   });
 });

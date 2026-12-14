@@ -18,6 +18,10 @@ export type StorageKey =
   | 'unlimited:streak'
   /** Song IDs already played in the current pass through the pool. */
   | 'unlimited:bag'
+  /** Guess the Movie's round and next song, streak, and shuffle bag (as for Unlimited). */
+  | 'movie:game'
+  | 'movie:streak'
+  | 'movie:bag'
   /** The player's settings (difficulty, filters, starting clip, volume, motion). */
   | 'settings'
   /** The latest Daily Song round, finished or not, with its date. */

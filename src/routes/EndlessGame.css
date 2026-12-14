@@ -1,12 +1,17 @@
-.unlimited {
+.endless {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-.unlimited__bar {
+.endless__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+.endless__intro {
+  margin: 0;
+  color: var(--color-ink-soft);
 }

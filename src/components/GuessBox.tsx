@@ -1,4 +1,5 @@
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
+import type { AnswerKind } from '../game/match';
 import type { Suggestion } from '../game/suggest';
 import './GuessBox.css';
 
@@ -8,6 +9,21 @@ type Props = {
   /** Space in the empty box plays the clip, as it does outside it. */
   onPlay: () => void;
   autoFocus?: boolean;
+  /** What the player is naming. */
+  answer?: AnswerKind;
+};
+
+const WORDING: Record<AnswerKind, { label: string; placeholder: string; list: string }> = {
+  song: {
+    label: 'Your guess: the song’s title',
+    placeholder: 'Name the song…',
+    list: 'Song titles',
+  },
+  movie: {
+    label: 'Your guess: the movie or show the song is from',
+    placeholder: 'Name the movie or show…',
+    list: 'Movies and shows',
+  },
 };
 
 /**
@@ -16,7 +32,8 @@ type Props = {
  * Enter guesses the highlighted title. Tapping a title fills the box, so a
  * mis-tap doesn't cost a chapter; "Guess" then submits it.
  */
-export default function GuessBox({ suggest, onGuess, onPlay, autoFocus }: Props) {
+export default function GuessBox({ suggest, onGuess, onPlay, autoFocus, answer = 'song' }: Props) {
+  const wording = WORDING[answer];
   const id = useId();
   const inputId = `${id}-input`;
   const listId = `${id}-list`;
@@ -87,7 +104,7 @@ export default function GuessBox({ suggest, onGuess, onPlay, autoFocus }: Props)
       }}
     >
       <label htmlFor={inputId} className="visually-hidden">
-        Your guess: the song’s title
+        {wording.label}
       </label>
       <div className="guess-box__field">
         <input
@@ -103,7 +120,7 @@ export default function GuessBox({ suggest, onGuess, onPlay, autoFocus }: Props)
           autoCorrect="off"
           spellCheck={false}
           enterKeyHint="go"
-          placeholder="Name the song…"
+          placeholder={wording.placeholder}
           autoFocus={autoFocus}
           value={value}
           onChange={(e) => {
@@ -118,7 +135,7 @@ export default function GuessBox({ suggest, onGuess, onPlay, autoFocus }: Props)
         <ul
           id={listId}
           role="listbox"
-          aria-label="Song titles"
+          aria-label={wording.list}
           className="guess-box__list"
           hidden={!expanded}
         >
@@ -135,7 +152,7 @@ export default function GuessBox({ suggest, onGuess, onPlay, autoFocus }: Props)
               onClick={() => choose(s.title)}
             >
               <span className="guess-box__title">{s.title}</span>
-              <span className="guess-box__movie">{s.movie}</span>
+              <span className="guess-box__movie">{s.detail}</span>
             </li>
           ))}
         </ul>

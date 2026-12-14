@@ -8,7 +8,7 @@ import { clipPlayer } from '../audio/ClipPlayer';
 import { PREVIEW_LENGTH_S } from '../config';
 import type { Song } from '../data/schema';
 import { chapterName, formatSeconds } from '../game/ladder';
-import { isCorrect } from '../game/match';
+import { matchesAnswer, type AnswerKind } from '../game/match';
 import {
   alreadyGuessed,
   clipSeconds,
@@ -25,9 +25,11 @@ type Options = {
   dispatch: (event: RoundEvent) => RoundState;
   /** The round's preview has loaded. */
   ready: boolean;
+  /** What the player is naming. */
+  answer?: AnswerKind;
 };
 
-export function useRoundControls({ getRound, songFor, dispatch, ready }: Options) {
+export function useRoundControls({ getRound, songFor, dispatch, ready, answer = 'song' }: Options) {
   const [message, setMessage] = useState('');
   const [previewPlaying, setPreviewPlaying] = useState(false);
 
@@ -83,7 +85,7 @@ export function useRoundControls({ getRound, songFor, dispatch, ready }: Options
       setMessage(`You’ve already tried “${text}”.`);
       return;
     }
-    const correct = isCorrect(text, songFor(r.songId));
+    const correct = matchesAnswer(answer, text, songFor(r.songId));
     afterAttempt(dispatch({ type: 'guess', text, correct }), `Not “${text}”.`);
   }
 
