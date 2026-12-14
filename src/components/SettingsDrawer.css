@@ -6,8 +6,9 @@
   margin: 0 0 0 auto;
   padding: 0;
   border: 0;
-  border-left: 1px solid var(--color-rule);
-  background: var(--color-parchment);
+  border-left: 1px solid var(--color-page-edge);
+  background-color: var(--color-page);
+  background-image: var(--paper-grain);
   color: var(--color-ink);
   box-shadow: var(--shadow-page);
 }
@@ -38,13 +39,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-}
-
-.settings__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  color: var(--color-gold);
 }
 
 .settings__note {

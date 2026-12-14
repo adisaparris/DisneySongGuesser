@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 /**
@@ -8,9 +9,18 @@ import { defineConfig } from 'vitest/config';
  */
 const REPO_NAME = 'DisneySongGuesser';
 
+/** Where Pages publishes the site. Link previews need absolute URLs, so index.html uses this. */
+const SITE_URL = `https://adisaparris.github.io/${REPO_NAME}/`;
+
+/** Fills in %SITE_URL% in index.html. */
+const siteUrl: Plugin = {
+  name: 'site-url',
+  transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', SITE_URL),
+};
+
 export default defineConfig({
   base: `/${REPO_NAME}/`,
-  plugins: [react()],
+  plugins: [react(), siteUrl],
   test: {
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     environment: 'node',

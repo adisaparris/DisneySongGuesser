@@ -1,6 +1,7 @@
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
 import type { AnswerKind } from '../game/match';
 import type { Suggestion } from '../game/suggest';
+import { Quill } from '../theme/ornaments';
 import './GuessBox.css';
 
 type Props = {
@@ -107,6 +108,7 @@ export default function GuessBox({ suggest, onGuess, onPlay, autoFocus, answer =
         {wording.label}
       </label>
       <div className="guess-box__field">
+        <Quill className="guess-box__quill" />
         <input
           id={inputId}
           className="guess-box__input"

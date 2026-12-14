@@ -2,11 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Unlisted site: keep it out of search results until launch. -->
     <meta name="robots" content="noindex, nofollow" />
     <title>AK Songbook</title>
+    <meta
+      name="description"
+      content="Hear a tenth of a second, then name the song. A fan-made storybook song-guessing game, with a new Daily Song every day."
+    />
+    <meta name="theme-color" content="#e6d5ad" />
+
+    <!-- Icons: drawn in public/favicon.svg; the PNGs come from npm run art:render. -->
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Link previews. Previews need absolute URLs; %SITE_URL% is filled in by vite.config.ts. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AK Songbook" />
+    <meta property="og:title" content="AK Songbook" />
+    <meta
+      property="og:description"
+      content="Hear a tenth of a second, then name the song. A storybook song-guessing game."
+    />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%SITE_URL%social-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AK Songbook, in gilt letters on a parchment page above a red ribbon marked with chapters I to V."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>

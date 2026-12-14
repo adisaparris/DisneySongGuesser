@@ -12,6 +12,7 @@ Vite + React + TypeScript · plain CSS with tokens in `src/theme/tokens.css` · 
 - `npm test`: run Vitest
 - `npm run songs:resolve`: turn the seed into `public/data/songs.json` and `data/review.md` via iTunes
 - `npm run songs:daily`: regenerate `public/data/daily.json`
+- `npm run art:render`: re-render the PNG icons and `public/social-preview.jpg` from `public/favicon.svg` and `scripts/art/social-card.html` (needs Playwright)
 
 ## Hard rules
 - **There's no backend.** Everything has to work as static files served from `/<repo-name>/`. Use HashRouter, and never assume the site is served from the root path.

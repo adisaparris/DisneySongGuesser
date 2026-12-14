@@ -148,7 +148,7 @@ export default function SettingsDrawer({
     >
       <div className="settings__panel">
         <header className="settings__header">
-          <h2 id={`${id}-title`} className="settings__title">
+          <h2 id={`${id}-title`} className="settings__title gilt page-heading">
             Settings
           </h2>
           <button type="button" className="button" onClick={onClose}>

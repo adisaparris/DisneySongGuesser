@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { chapterMarks, chapterName, formatSeconds, ribbonFraction, skipGain } from './ladder';
+import { LADDER } from '../config';
+import {
+  chapterMarks,
+  chapterName,
+  formatSeconds,
+  ribbonFraction,
+  secondsInWords,
+  skipGain,
+} from './ladder';
 import { newRound, roundReducer, type RoundEvent, type RoundState } from './round';
 
 function run(state: RoundState, ...events: RoundEvent[]): RoundState {
@@ -21,6 +29,22 @@ describe('labels', () => {
     expect(skipGain(newRound('x'))).toBe(0.4);
     expect(skipGain(run(newRound('x'), skip, skip))).toBe(6);
     expect(skipGain(run(newRound('x'), skip, skip, skip, skip))).toBeNull();
+  });
+});
+
+describe('secondsInWords', () => {
+  it('says each chapter of the ladder in words', () => {
+    expect(LADDER.map(secondsInWords)).toEqual([
+      'a tenth of a second',
+      'half a second',
+      'two seconds',
+      'eight seconds',
+      'fifteen seconds',
+    ]);
+  });
+
+  it('falls back to figures for lengths it has no words for', () => {
+    expect(secondsInWords(0.3)).toBe('0.3\u00a0s');
   });
 });
 

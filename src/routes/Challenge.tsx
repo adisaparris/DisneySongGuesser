@@ -183,7 +183,7 @@ function ChallengeGame({ code, challenge, songs, song }: GameProps) {
 
   return (
     <div className="challenge">
-      <h2 className="challenge__title">{challengeTitle(challenge)}</h2>
+      <h2 className="challenge__title gilt page-heading">{challengeTitle(challenge)}</h2>
 
       {failed && (
         <div className="notice" role="alert">
