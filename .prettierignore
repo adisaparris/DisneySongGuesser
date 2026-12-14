@@ -8,3 +8,6 @@ public/data
 # Hand-written docs: keep their formatting as written
 CLAUDE.md
 PLAN.md
+
+# Generated review list
+data/review.md
