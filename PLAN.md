@@ -54,7 +54,7 @@ The reveal ladder comes from SongSpot and has 5 steps, called chapters: **0.1 s 
 
 ### Daily Song
 - Everyone gets the same song each day. It resets at midnight US Central time, set by `DAILY_TZ` in the config.
-- `scripts/build-daily.ts` pre-generates `public/data/daily.json`, which maps each date to a song ID, 365 days ahead. It draws from tier 1–2 songs across every category. There are fewer of those than days in a year, so it cycles: every tier 1–2 song plays once before any song comes back, and a song never returns within 120 days. Because the schedule is fixed ahead of time, adding songs later doesn't change past or future days.
+- `scripts/build-daily.ts` pre-generates `public/data/daily.json`, which maps each date to a song ID, 365 days ahead. It draws from tier 1–2 songs across every category. There are fewer of those than days in a year, so it cycles: every tier 1–2 song plays once before any song comes back, and a song never returns within 120 days. Because the schedule is fixed ahead of time, adding songs later doesn't change past or future days. `.github/workflows/refresh-daily.yml` reruns it on the 1st of each month, commits the new days and redeploys, so the schedule always runs about a year ahead.
 - Players get one attempt a day, and the result is saved. The mode keeps a daily streak and stats: games played, win percentage, and how often each chapter was the winning one.
 - Players can share a text result, for example `AK Songbook #142 🎵 ⬛⬛🟨✅ (2s)`, with one square per chapter used. It copies to the clipboard or uses the Web Share API.
 - The puzzle number counts the days since `LAUNCH_DATE`.
@@ -186,7 +186,8 @@ The reveal ladder comes from SongSpot and has 5 steps, called chapters: **0.1 s 
 │  └─ theme/                 # tokens.css, parchment, ornaments (SVG)
 └─ .github/workflows/
    ├─ deploy.yml
-   └─ refresh-songs.yml
+   ├─ refresh-songs.yml
+   └─ refresh-daily.yml
 ```
 
 ---

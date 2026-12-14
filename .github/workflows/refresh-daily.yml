@@ -1,0 +1,54 @@
+name: Extend the daily schedule
+
+# Once a month, adds days to the end of public/data/daily.json so the Daily
+# Song always runs about a year ahead. Days already scheduled never change.
+on:
+  schedule:
+    # 09:17 UTC on the 1st of each month (early morning, Central time).
+    - cron: '17 9 1 * *'
+  # Lets you run it by hand from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit daily.json to main
+  actions: write # start the deploy afterwards
+
+concurrency:
+  group: refresh-daily
+  cancel-in-progress: false
+
+jobs:
+  extend:
+    # It commits to main and deploys main, so it never runs anywhere else.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run songs:daily
+      # The data tests check the new schedule before it's committed.
+      - run: npm test
+
+      - name: Commit and deploy if the schedule grew
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- public/data/daily.json; then
+            echo "daily.json already runs a year ahead; nothing to do."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git add public/data/daily.json
+          git commit -m 'Extend the daily schedule'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made with this workflow's token doesn't start other
+          # workflows, so start the deploy here.
+          gh workflow run deploy.yml --ref main
