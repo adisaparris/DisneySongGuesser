@@ -102,3 +102,25 @@ button {
 .button--primary:hover {
   background: var(--color-ink-soft);
 }
+
+kbd {
+  padding: 0 0.3em;
+  border: 1px solid var(--color-rule);
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.notice {
+  text-align: center;
+}
+
+/* A mode's streak, beside its title or settings. */
+.streak {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.streak strong {
+  color: var(--color-ink);
+}

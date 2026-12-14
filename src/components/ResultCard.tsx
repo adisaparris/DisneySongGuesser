@@ -14,7 +14,8 @@ type Props = {
   /** The preview is loaded and can be played. */
   ready: boolean;
   onTogglePreview: () => void;
-  onNext: () => void;
+  /** Unlimited moves on to the next song; Daily has no next song. */
+  onNext?: () => void;
 };
 
 /** The reveal: title, movie, year and artwork, the full preview, and a link to Apple Music. */
@@ -72,9 +73,11 @@ export default function ResultCard({
           Open in Apple Music
           <span className="visually-hidden"> (opens in a new tab)</span>
         </a>
-        <button type="button" className="button button--primary" onClick={onNext}>
-          Next song <span aria-hidden="true">→</span>
-        </button>
+        {onNext && (
+          <button type="button" className="button button--primary" onClick={onNext}>
+            Next song <span aria-hidden="true">→</span>
+          </button>
+        )}
       </div>
     </section>
   );

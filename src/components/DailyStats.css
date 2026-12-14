@@ -1,0 +1,102 @@
+.daily-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.daily-stats__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-gold);
+}
+
+.daily-stats__figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.daily-stats__figure {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  text-align: center;
+}
+
+.daily-stats__figure dt {
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+}
+
+.daily-stats__figure dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* The distribution: one bar per chapter, plus misses. */
+.distribution {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.distribution__caption {
+  margin-bottom: var(--space-2);
+  text-align: left;
+  font-weight: 600;
+}
+
+.distribution__label {
+  width: 6.5rem;
+  padding: 2px var(--space-3) 2px 0;
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+}
+
+.distribution__cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 0;
+}
+
+/* Thin bars from one baseline: square there, a 4px rounded end, and a muted
+   tone; today's bar is gold. Every count is printed beside its bar. */
+.distribution__bar {
+  flex: none;
+  width: calc(var(--share) * (100% - 3rem));
+  height: 1.125rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-rule);
+}
+
+.distribution__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.distribution__row--today .distribution__bar {
+  background: var(--color-gold);
+}
+
+.distribution__row--today .distribution__label,
+.distribution__row--today .distribution__count {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+@media (forced-colors: active) {
+  .distribution__bar {
+    background: CanvasText;
+  }
+
+  .distribution__row--today .distribution__bar {
+    background: Highlight;
+  }
+}

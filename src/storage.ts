@@ -19,7 +19,11 @@ export type StorageKey =
   /** Song IDs already played in the current pass through the pool. */
   | 'unlimited:bag'
   /** The player's settings (difficulty, filters, starting clip, volume, motion). */
-  | 'settings';
+  | 'settings'
+  /** The latest Daily Song round, finished or not, with its date. */
+  | 'daily:game'
+  /** Daily games played and won, wins by chapter, and the daily streak. */
+  | 'daily:stats';
 
 type Backend = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
