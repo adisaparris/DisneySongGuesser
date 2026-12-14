@@ -7,9 +7,10 @@
  *   On the page (--color-page): ink 12.4:1, ink-soft 8.1:1, success 6.8:1,
  *   danger 7.4:1. On --color-parchment-deep: ink-soft 6.4:1. On the desk:
  *   ink 9.7:1, ink-soft 6.3:1. All pass AA for body text.
- *   Gold leaf on the page: --gilt's lightest stop is 3.2:1 and --color-gold
- *   3.4:1, so they're for large display type (24px+, or 19px bold) and
- *   ornaments only, never small text. --color-gold-deep is 5.5:1.
+ *   Gold leaf: --gilt's lightest stop is 4.0:1 on the page, 3.6:1 on its
+ *   darkest grain and 3.2:1 on --color-parchment-deep, so gilt lettering is for
+ *   large display type (24px+, or 19px bold) only, never small text.
+ *   --color-gold (3.4:1) is for ornaments and rules. --color-gold-deep is 5.5:1.
  *   Text on the bookmark (--color-page on --color-ribbon) is 8.8:1.
  */
 :root {
@@ -30,8 +31,8 @@
   --color-gold: #a67c1f;
   --color-gold-deep: #7d5a12;
   --color-gold-bright: #d9b45a;
-  /* Gilded lettering: every stop keeps 3:1 on the page. */
-  --gilt: linear-gradient(180deg, #8a6416 0%, #a98025 38%, #7d5a12 62%, #96701c 100%);
+  /* Gilded lettering: every stop keeps 3:1 on any paper, grain included. */
+  --gilt: linear-gradient(180deg, #7a5810 0%, #94701e 38%, #6c4d0d 62%, #86641a 100%);
   /* Gold leaf for ornaments and frames, where it can shine brighter. */
   --gilt-leaf: linear-gradient(
     135deg,
