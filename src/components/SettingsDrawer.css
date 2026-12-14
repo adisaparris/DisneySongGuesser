@@ -86,11 +86,31 @@
 
 .settings__option:has(input:disabled) {
   cursor: default;
+  color: var(--color-ink-soft);
 }
 
 .settings__option-text {
   display: flex;
+  flex: 1;
   flex-direction: column;
+}
+
+.settings__option-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.settings__count {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+}
+
+.settings__pool {
+  margin: 0;
+  color: var(--color-ink-soft);
 }
 
 .settings__description {

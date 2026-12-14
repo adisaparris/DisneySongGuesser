@@ -16,7 +16,7 @@ import type { Song } from '../data/schema';
 import { useSongs } from '../data/useSongs';
 import { chapterName, formatSeconds, skipGain } from '../game/ladder';
 import { isCorrect } from '../game/match';
-import { isBag } from '../game/pool';
+import { isBag, poolCounts } from '../game/pool';
 import { alreadyGuessed, clipSeconds, isFresh, isOver } from '../game/round';
 import type { Settings } from '../game/settings';
 import { isStreak } from '../game/streak';
@@ -86,6 +86,11 @@ function UnlimitedGame({ songs }: { songs: Song[] }) {
   const deal = useMemo(
     () => dealFor(songs, { difficulty, category, era, startChapter }),
     [songs, difficulty, category, era, startChapter],
+  );
+
+  const counts = useMemo(
+    () => poolCounts(songs, { difficulty, category, era }),
+    [songs, difficulty, category, era],
   );
 
   const [state, setState] = useState(() => startUnlimited(deal, loadSaved(), Math.random, allIds));
@@ -283,6 +288,7 @@ function UnlimitedGame({ songs }: { songs: Song[] }) {
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         settings={settings}
+        counts={counts}
         onChange={onSettingsChange}
         roundInProgress={!over && !isFresh(round)}
         onReroll={onReroll}

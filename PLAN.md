@@ -219,7 +219,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 
 ### Phase 3: Settings & filters
 - [x] Settings drawer with difficulty, category, era, starting clip, volume and reroll
-- [ ] Save settings, and say so when a filter combination has fewer than 10 songs
+- [x] Save settings, and say so when a filter combination has fewer than 10 songs
 - **Done when:** every filter changes the pool correctly (covered by unit tests).
 
 ### Phase 4: Daily Song & sharing

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Song } from '../data/schema';
-import { filterPool, playablePool } from './pool';
+import { filterPool, playablePool, poolCounts } from './pool';
 import {
   DEFAULT_SETTINGS,
   DIFFICULTIES,
@@ -86,6 +86,74 @@ describe('pool filters', () => {
     expect(fallback.fellBack).toBe(true);
     expect(fallback.ids).toHaveLength(songs.length);
     expect(playablePool(songs, all).fellBack).toBe(false);
+  });
+});
+
+describe('pool counts', () => {
+  it('counts the current pool and each option swapped in', () => {
+    const filters: PoolFilters = { difficulty: 'medium', category: 'animated', era: 'any' };
+    const counts = poolCounts(songs, filters);
+    expect(counts.current).toBe(filterPool(songs, filters).length);
+    expect(counts.category.animated).toBe(counts.current);
+    expect(counts.category.pixar).toBe(filterPool(songs, { ...filters, category: 'pixar' }).length);
+    expect(counts.difficulty.easy).toBe(
+      filterPool(songs, { ...filters, difficulty: 'easy' }).length,
+    );
+    expect(counts.era.renaissance).toBe(
+      filterPool(songs, { ...filters, era: 'renaissance' }).length,
+    );
+  });
+
+  it('adds up: the parts of Everything and Any era sum to the whole', () => {
+    const counts = poolCounts(songs, { difficulty: 'hard', category: 'all', era: 'any' });
+    expect(counts.current).toBe(songs.length);
+    const { all: everything, ...categories } = counts.category;
+    const { any, ...eras } = counts.era;
+    const sum = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
+    expect(everything).toBe(songs.length);
+    expect(any).toBe(songs.length);
+    expect(sum(categories)).toBe(songs.length);
+    expect(sum(eras)).toBe(songs.length);
+  });
+
+  it('never grows as the difficulty gets easier', () => {
+    const counts = poolCounts(songs, { difficulty: 'hard', category: 'pixar', era: 'any' });
+    expect(counts.difficulty.easy).toBeLessThanOrEqual(counts.difficulty.medium);
+    expect(counts.difficulty.medium).toBeLessThanOrEqual(counts.difficulty.hard);
+    expect(counts.difficulty.expert).toBe(counts.difficulty.hard);
+    expect(counts.difficulty.impossible).toBe(counts.difficulty.hard);
+  });
+
+  it('shows which options would leave no songs', () => {
+    const counts = poolCounts(songs, { difficulty: 'easy', category: 'pixar', era: 'any' });
+    expect(counts.era.classic).toBe(0);
+    expect(counts.current).toBeGreaterThan(0);
+  });
+
+  it('works on a made-up list', () => {
+    const made = [
+      { id: 'a', tier: 1, category: 'pixar', era: '2010s' },
+      { id: 'b', tier: 2, category: 'pixar', era: '2000s' },
+      { id: 'c', tier: 3, category: 'animated', era: 'classic' },
+    ] as const;
+    const counts = poolCounts(made, { difficulty: 'medium', category: 'pixar', era: 'any' });
+    expect(counts.current).toBe(2);
+    expect(counts.difficulty).toEqual({ easy: 1, medium: 2, hard: 2, expert: 2, impossible: 2 });
+    expect(counts.category).toEqual({
+      all: 2,
+      animated: 0,
+      pixar: 2,
+      channel: 0,
+      'live-stage': 0,
+    });
+    expect(counts.era).toEqual({
+      any: 2,
+      classic: 0,
+      renaissance: 0,
+      '2000s': 1,
+      '2010s': 1,
+      '2020s': 0,
+    });
   });
 });
 
