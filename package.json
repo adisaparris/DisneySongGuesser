@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "songs:resolve": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/resolve-songs.ts"
+    "songs:resolve": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/resolve-songs.ts",
+    "songs:daily": "node scripts/build-daily.ts"
   },
   "dependencies": {
     "fuse.js": "^7.5.0",

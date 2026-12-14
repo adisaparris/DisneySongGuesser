@@ -223,7 +223,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 - **Done when:** every filter changes the pool correctly (covered by unit tests).
 
 ### Phase 4: Daily Song & sharing
-- [ ] Write `build-daily.ts` and generate `daily.json`
+- [x] Write `build-daily.ts` and generate `daily.json`
 - [ ] Daily route with one attempt a day, the saved result, a countdown to the next song, and stats with a distribution chart
 - [ ] Share text using the clipboard or Web Share API
 - **Done when:** the daily song changes at midnight Central and a refresh can't replay it.

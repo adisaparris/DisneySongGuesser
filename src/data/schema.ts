@@ -5,6 +5,7 @@
  *
  * Imported by scripts run directly in Node, so imports here use .ts extensions.
  */
+import { isDateKey, type DateKey } from '../game/dates.ts';
 import { normalize } from '../game/match.ts';
 
 export const CATEGORIES = ['animated', 'pixar', 'channel', 'live-stage'] as const;
@@ -177,4 +178,16 @@ export function validateSeed(data: unknown): string[] {
   });
 
   return problems;
+}
+
+/** public/data/daily.json: the Daily Song for each date (in DAILY_TZ), by song ID. */
+export type DailySchedule = {
+  days: Record<DateKey, string>;
+};
+
+export function isDailySchedule(value: unknown): value is DailySchedule {
+  if (typeof value !== 'object' || value === null) return false;
+  const days = (value as { days?: unknown }).days;
+  if (typeof days !== 'object' || days === null || Array.isArray(days)) return false;
+  return Object.entries(days).every(([date, id]) => isDateKey(date) && typeof id === 'string');
 }

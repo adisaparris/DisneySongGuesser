@@ -24,6 +24,18 @@ export const DAILY_TZ = 'America/Chicago';
 /** Daily puzzle #1 falls on this date (YYYY-MM-DD in DAILY_TZ). */
 export const LAUNCH_DATE = '2026-12-14';
 
+/** The daily song comes from tiers 1–2 (scripts/build-daily.ts). */
+export const DAILY_MAX_TIER = 2;
+
+/**
+ * There are fewer tier 1–2 songs than days in a year, so the daily cycles: every song plays once
+ * before any comes back, and a song never returns within this many days.
+ */
+export const DAILY_MIN_GAP_DAYS = 120;
+
+/** `npm run songs:daily` schedules this many days past today. */
+export const DAILY_DAYS_AHEAD = 365;
+
 /** Required on every page. */
 export const FOOTER_DISCLAIMER =
   'Fan-made game. Not affiliated with or endorsed by Disney. Song previews courtesy of Apple Music.';
