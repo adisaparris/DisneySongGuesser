@@ -53,7 +53,13 @@ export default function ChallengeFriend({ round, mode, date }: Props) {
       >
         Challenge a friend
       </button>
-      <div id={`${id}-panel`} className="challenge-friend__panel" hidden={!open}>
+      {/* A form, so Enter in the name field sends the challenge. */}
+      <form
+        id={`${id}-panel`}
+        className="challenge-friend__panel"
+        hidden={!open}
+        onSubmit={(e) => e.preventDefault()}
+      >
         <p className="challenge-friend__hint">
           They’ll hear the same clips without seeing the song, then see how you both did.
         </p>
@@ -72,8 +78,13 @@ export default function ChallengeFriend({ round, mode, date }: Props) {
             store.write('challenge:name', e.target.value);
           }}
         />
-        <ShareButton text={text} label="Send the challenge" textLabel="Your challenge link" />
-      </div>
+        <ShareButton
+          text={text}
+          label="Send the challenge"
+          textLabel="Your challenge link"
+          submit
+        />
+      </form>
     </div>
   );
 }

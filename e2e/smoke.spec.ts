@@ -121,12 +121,15 @@ test('Challenge: a link sent after a round opens the same song for a friend', as
   await expect(page.locator('.result')).toBeVisible();
 
   await page.getByRole('button', { name: 'Challenge a friend' }).click();
+  await expect(page.getByRole('button', { name: 'Send the challenge' })).toBeVisible();
+  // Enter in the name field sends it, like pressing the button.
   await page.getByLabel(/Your name/).fill('Sam');
-  await page.getByRole('button', { name: 'Send the challenge' }).click();
+  await page.getByLabel(/Your name/).press('Enter');
   await expect(page.getByText('Copied')).toBeVisible();
   const message = await page.evaluate(() => navigator.clipboard.readText());
   const link = message.split('\n').find((line) => line.includes('#/c/'))!;
   expect(link).toContain('/DisneySongGuesser/#/c/');
+  expect(page.url()).not.toContain('?'); // the form never submits to the server
 
   // A friend in a fresh browser opens it.
   const friendContext = await browser.newContext();

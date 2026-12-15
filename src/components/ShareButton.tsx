@@ -18,6 +18,8 @@ type Props = {
   label?: string;
   /** Names the text shown for copying by hand when sharing fails. */
   textLabel?: string;
+  /** Makes it its form's submit button, so Enter in the form's field shares. */
+  submit?: boolean;
 };
 
 /**
@@ -28,6 +30,7 @@ export default function ShareButton({
   text,
   label = 'Share your result',
   textLabel = 'Your result',
+  submit = false,
 }: Props) {
   const [outcome, setOutcome] = useState<Outcome>('idle');
 
@@ -51,7 +54,11 @@ export default function ShareButton({
 
   return (
     <div className="share">
-      <button type="button" className="button button--primary" onClick={() => void share()}>
+      <button
+        type={submit ? 'submit' : 'button'}
+        className="button button--primary"
+        onClick={() => void share()}
+      >
         {label}
       </button>
       <p className="share__status" role="status">
