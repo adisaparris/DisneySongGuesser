@@ -244,7 +244,7 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 - [x] Contrast pass and reduced-motion pass
 
 ### Phase 8: QA & soft launch
-- [ ] Unit tests for daily picking, share text, challenge links and answer matching
+- [x] Unit tests for daily picking, share text, challenge links and answer matching
 - [ ] Optional Playwright smoke test
 - [ ] Manual checks: iPhone Safari, Android Chrome, desktop, keyboard only, reduced motion, slow network
 - [ ] Share the unlisted link with a few friends and collect feedback

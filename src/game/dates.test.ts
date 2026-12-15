@@ -1,5 +1,13 @@
-import { describe, expect, it } from 'vitest';
-import { addDays, dateKeyIn, daysBetween, isDateKey, nextMidnight, startOfDay } from './dates';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  addDays,
+  dateKeyIn,
+  daysBetween,
+  isDateKey,
+  longDate,
+  nextMidnight,
+  startOfDay,
+} from './dates';
 
 const CHICAGO = 'America/Chicago';
 
@@ -57,4 +65,26 @@ describe('days in a time zone', () => {
       '2027-03-15T05:00:00.000Z',
     );
   });
+});
+
+describe('longDate', () => {
+  const tz = process.env.TZ;
+  afterEach(() => {
+    if (tz === undefined) delete process.env.TZ;
+    else process.env.TZ = tz;
+  });
+
+  // The two time zones furthest apart: a date shouldn't slip a day in either.
+  it.each(['Pacific/Kiritimati', 'Pacific/Pago_Pago', 'UTC'])(
+    'keeps the same day in %s',
+    (zone) => {
+      process.env.TZ = zone;
+      for (const date of ['2026-12-14', '2027-01-01', '2028-02-29']) {
+        const [year, , day] = date.split('-').map(Number);
+        const text = longDate(date);
+        expect(text, `${zone} ${date}`).toMatch(new RegExp(`\\b${day}\\b`));
+        expect(text, `${zone} ${date}`).toContain(String(year));
+      }
+    },
+  );
 });

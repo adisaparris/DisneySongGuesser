@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DAILY_MIN_GAP_DAYS, DAILY_TZ, LAUNCH_DATE } from '../config';
+import { DAILY_MAX_TIER, DAILY_MIN_GAP_DAYS, DAILY_TZ, LAUNCH_DATE } from '../config';
 import { addDays, dateKeyIn } from '../game/dates';
 import { isDailySchedule, type Song } from './schema';
 
 const read = (path: string): unknown =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
-const songs = new Set((read('../../public/data/songs.json') as Song[]).map((s) => s.id));
+const tiers = new Map((read('../../public/data/songs.json') as Song[]).map((s) => [s.id, s.tier]));
+const songs = new Set(tiers.keys());
 const daily = read('../../public/data/daily.json');
 
 describe('public/data/daily.json', () => {
@@ -27,6 +28,14 @@ describe('public/data/daily.json', () => {
     const today = dateKeyIn(DAILY_TZ);
     for (const date of dates.filter((d) => d >= today)) {
       expect(songs.has(daily.days[date]), `${date}: ${daily.days[date]}`).toBe(true);
+    }
+  });
+
+  it(`only schedules tier 1–${DAILY_MAX_TIER} songs from today on`, () => {
+    const today = dateKeyIn(DAILY_TZ);
+    for (const date of dates.filter((d) => d >= today)) {
+      const tier = tiers.get(daily.days[date]) ?? Infinity;
+      expect(tier, `${date}: ${daily.days[date]}`).toBeLessThanOrEqual(DAILY_MAX_TIER);
     }
   });
 

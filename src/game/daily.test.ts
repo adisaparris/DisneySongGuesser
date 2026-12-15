@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { DAILY_TZ } from '../config';
 import type { DailySchedule } from '../data/schema';
+import { dateKeyIn, startOfDay } from './dates';
 import {
   NO_DAILY_STATS,
   applyDailyEvent,
@@ -50,6 +52,36 @@ describe('puzzles', () => {
     });
     expect(puzzleFor('2027-06-01', schedule, known, LAUNCH).kind).toBe('missing');
   });
+
+  // Walks the clock in half hours across both 2027 clock changes in Central time.
+  it.each([
+    ['spring forward', '2027-03-13T00:00:00Z', '2027-03-14', 23],
+    ['fall back', '2027-11-06T00:00:00Z', '2027-11-07', 25],
+  ])(
+    'moves to the next puzzle once a day, at midnight Central, through %s',
+    (_, from, short, hours) => {
+      const STEP = 30 * 60 * 1000;
+      const start = new Date(from).getTime();
+      const steps: number[] = [];
+      let prev = puzzleNumber(dateKeyIn(DAILY_TZ, new Date(start)), LAUNCH);
+      for (let t = start + STEP; t < start + 4 * 24 * 3600 * 1000; t += STEP) {
+        const instant = new Date(t);
+        const date = dateKeyIn(DAILY_TZ, instant);
+        const n = puzzleNumber(date, LAUNCH);
+        expect(n - prev, instant.toISOString()).toBeGreaterThanOrEqual(0);
+        expect(n - prev, instant.toISOString()).toBeLessThanOrEqual(1);
+        if (n !== prev) {
+          expect(instant.getTime(), date).toBe(startOfDay(DAILY_TZ, date).getTime());
+          steps.push(t);
+        }
+        prev = n;
+      }
+      expect(steps.length).toBe(4);
+      // The day of the clock change is an hour shorter or longer.
+      const changeDay = steps.findIndex((t) => dateKeyIn(DAILY_TZ, new Date(t)) === short);
+      expect((steps[changeDay + 1] - steps[changeDay]) / 3600000).toBe(hours);
+    },
+  );
 });
 
 describe('stats', () => {
@@ -79,6 +111,19 @@ describe('stats', () => {
     // An older puzzle can't be slipped in afterwards either.
     const later = recordDaily(once, 3, won(0));
     expect(recordDaily(later, 2, won(0))).toBe(later);
+  });
+
+  it('shows a win percentage of 0 before any game, and rounds to whole numbers', () => {
+    expect(winPercent(NO_DAILY_STATS)).toBe(0);
+    let s = recordDaily(NO_DAILY_STATS, 1, won(0));
+    s = recordDaily(s, 2, lost);
+    s = recordDaily(s, 3, lost);
+    expect(winPercent(s)).toBe(33);
+    s = recordDaily(s, 4, won(0));
+    s = recordDaily(s, 5, won(0));
+    expect(winPercent(s)).toBe(60);
+    s = recordDaily(s, 6, won(0));
+    expect(winPercent(s)).toBe(67);
   });
 
   it('ignores a round that is still going', () => {
@@ -153,5 +198,8 @@ describe('a day of play', () => {
     expect(isDailyGame(fresh().game)).toBe(true);
     expect(isDailyGame({ ...fresh().game, date: '15/12/2026' })).toBe(false);
     expect(isDailyGame({ ...fresh().game, number: 0 })).toBe(false);
+    for (const junk of [null, undefined, 'game', 42, [], [fresh().game]]) {
+      expect(isDailyGame(junk), JSON.stringify(junk)).toBe(false);
+    }
   });
 });
