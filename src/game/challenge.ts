@@ -124,7 +124,14 @@ export function randomSalt(random: () => number = Math.random): number {
  * it; tests use it to make links from other versions, or with odd payloads.
  */
 export function sealPayload(version: number, payload: unknown, salt: number): string {
-  const json = new TextEncoder().encode(JSON.stringify(payload));
+  return sealBytes(version, new TextEncoder().encode(JSON.stringify(payload)), salt);
+}
+
+/**
+ * The envelope around raw bytes, with a valid checksum whatever they hold.
+ * Tests use it to seal text that isn't UTF-8 or JSON.
+ */
+export function sealBytes(version: number, json: Uint8Array, salt: number): string {
   const sum = checksum(version, json);
   const plain = new Uint8Array([...json, sum >>> 8, sum & 0xff]);
   const stream = keystream(salt, plain.length);

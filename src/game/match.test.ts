@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Song } from '../data/schema';
-import { baseMovieTitle, isCorrect, isMovieCorrect, normalize } from './match';
+import { baseMovieTitle, isCorrect, isMovieCorrect, matchesAnswer, normalize } from './match';
+
+const allSongs = JSON.parse(
+  readFileSync(new URL('../../public/data/songs.json', import.meta.url), 'utf8'),
+) as Song[];
 
 describe('normalize', () => {
   it('lowercases and trims', () => {
@@ -41,6 +45,12 @@ describe('normalize', () => {
   it('makes remake titles compare equal', () => {
     expect(normalize('Beauty and the Beast')).toBe(normalize('beauty & the beast'));
   });
+
+  it('treats curly and straight apostrophes alike, and collapses runs of spaces', () => {
+    expect(normalize('He’s a Pirate')).toBe(normalize("He's a Pirate"));
+    expect(normalize('‘Twas  a   Night')).toBe('twas a night');
+    expect(normalize('a\t b\n c')).toBe('a b c');
+  });
 });
 
 describe('isCorrect', () => {
@@ -68,12 +78,49 @@ describe('isCorrect', () => {
     expect(isCorrect('Proud Corazon', { title: 'Proud Corazón', aliases: [] })).toBe(true);
     expect(isCorrect('Rock and Roll', { title: 'Rock & Roll', aliases: [] })).toBe(true);
   });
+
+  it('accepts every song’s own title and aliases', () => {
+    for (const s of allSongs) {
+      for (const name of [s.title, ...s.aliases]) expect(isCorrect(name, s), s.id).toBe(true);
+    }
+  });
+
+  it('never accepts a song’s ID as its answer', () => {
+    for (const s of allSongs) {
+      expect(isCorrect(s.id, s), s.id).toBe(false);
+      expect(isMovieCorrect(s.id, s), s.id).toBe(false);
+    }
+  });
+
+  it('never accepts another song’s title, unless the two titles read the same', () => {
+    const names = allSongs.map((s) => new Set([s.title, ...s.aliases].map(normalize)));
+    allSongs.forEach((answer, i) => {
+      for (const other of allSongs) {
+        if (names[i].has(normalize(other.title))) continue;
+        expect(isCorrect(other.title, answer), `${other.title} for ${answer.id}`).toBe(false);
+      }
+    });
+  });
+});
+
+describe('matchesAnswer', () => {
+  const answer = {
+    title: 'Circle of Life',
+    aliases: [],
+    movie: 'The Lion King (1994)',
+    movieAliases: ['Lion King'],
+  };
+
+  it('checks the song title in song mode and the movie in movie mode', () => {
+    expect(matchesAnswer('song', 'circle of life', answer)).toBe(true);
+    expect(matchesAnswer('song', 'The Lion King', answer)).toBe(false);
+    expect(matchesAnswer('movie', 'the lion king', answer)).toBe(true);
+    expect(matchesAnswer('movie', 'Circle of Life', answer)).toBe(false);
+  });
 });
 
 describe('isMovieCorrect', () => {
-  const songs = JSON.parse(
-    readFileSync(new URL('../../public/data/songs.json', import.meta.url), 'utf8'),
-  ) as Song[];
+  const songs = allSongs;
   const song = (id: string) => {
     const s = songs.find((x) => x.id === id);
     if (!s) throw new Error(`No song ${id}`);

@@ -17,6 +17,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
+    <!--
+      Every mode needs the song list, so fetch it alongside the script rather than after it.
+      crossorigin makes this request match the app's own fetch, so it's downloaded once.
+    -->
+    <link rel="preload" href="/data/songs.json" as="fetch" crossorigin />
+
     <!-- Link previews. Previews need absolute URLs; %SITE_URL% is filled in by vite.config.ts. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Disney Guessdle" />

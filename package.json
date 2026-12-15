@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "songs:resolve": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/resolve-songs.ts",
     "songs:daily": "node scripts/build-daily.ts",
     "art:render": "node scripts/render-art.ts"
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

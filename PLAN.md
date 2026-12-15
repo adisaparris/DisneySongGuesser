@@ -244,9 +244,18 @@ Claude Code does one phase at a time, ticks off the boxes, and stops for review 
 - [x] Contrast pass and reduced-motion pass
 
 ### Phase 8: QA & soft launch
-- [ ] Unit tests for daily picking, share text, challenge links and answer matching
-- [ ] Optional Playwright smoke test
+- [x] Unit tests for daily picking, share text, challenge links and answer matching
+- [x] Optional Playwright smoke test
 - [ ] Manual checks: iPhone Safari, Android Chrome, desktop, keyboard only, reduced motion, slow network
+  - Done in emulation (Chromium): phones from 320 to 440 px wide, desktop, keyboard only, reduced motion and Slow 3G. Fixes: a tighter phone header so a round starts above the fold, Enter sends a challenge, and the song list loads alongside the script.
+  - Still to do by hand, on a real iPhone (Safari) and Android phone (Chrome):
+    1. Open the link from a text message. Nothing scrolls sideways, and Play and the guess box are on screen.
+    2. With the iPhone's silent switch on, tap Play: chapter I is audible and crisp.
+    3. Type "frozen": the list of songs isn't hidden behind the keyboard, and a tap picks one.
+    4. Finish a round: the artwork shows and Listen plays the preview.
+    5. Lock the phone mid-round, unlock it, tap Play: the clip still plays.
+    6. Share a Daily result into a chat: the share sheet opens, and the link shows the preview card.
+    7. Send yourself a challenge and open it: same song, and a verdict at the end.
 - [ ] Share the unlisted link with a few friends and collect feedback
 
 ---

@@ -12,6 +12,7 @@ import {
   encodeChallenge,
   NAME_MAX,
   randomSalt,
+  sealBytes,
   sealPayload,
   roundFromChallenge,
   type Challenge,
@@ -141,6 +142,9 @@ describe('decodeChallenge on bad links', () => {
       'base64 of plain JSON',
       codeOf(new TextEncoder().encode(JSON.stringify({ s: 'let-it-go-2013' }))),
     ],
+    ['one character, which no base64 decoder accepts', 'A'],
+    ['sealed bytes that are not UTF-8', sealBytes(1, new Uint8Array([0xff, 0xfe, 0x7b]), 5)],
+    ['sealed text that is not JSON', sealBytes(1, new TextEncoder().encode('not json'), 5)],
   ])('rejects a code that is %s', (_, code) => {
     expect(decodeChallenge(code)).toEqual({ ok: false, reason: 'invalid' });
   });
