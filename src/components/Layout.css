@@ -53,7 +53,8 @@
 
 .app-title {
   margin: 0;
-  font-size: clamp(2.1rem, 7vw, 3.1rem);
+  /* Small enough to stay on one line on a 320px phone. */
+  font-size: clamp(1.6rem, 8vw, 3.1rem);
   line-height: 1.1;
   letter-spacing: 0.06em;
 }
@@ -110,8 +111,24 @@
     padding: var(--main-pad-top) var(--space-4) var(--space-5);
   }
 
+  /*
+   * A tighter header on phones, so the play button and guess box sit above the
+   * fold on a typical iPhone, with the three modes on one line.
+   */
   .app-header {
-    padding-top: var(--space-5);
+    padding-top: var(--space-4);
+  }
+
+  .app-header__flourish {
+    margin-top: var(--space-1);
+  }
+
+  .app-nav {
+    gap: 0 var(--space-4);
+    margin-top: var(--space-1);
+    padding-bottom: var(--space-1);
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
   }
 }
 
