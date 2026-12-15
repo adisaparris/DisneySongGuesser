@@ -10,6 +10,10 @@ dist-ssr
 coverage
 *.local
 
+# Playwright smoke test output
+test-results/
+playwright-report/
+
 # iTunes API response cache (see scripts/resolve-songs.ts)
 data/.cache/
 

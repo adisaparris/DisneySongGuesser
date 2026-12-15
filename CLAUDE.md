@@ -10,6 +10,7 @@ Vite + React + TypeScript · plain CSS with tokens in `src/theme/tokens.css` · 
 - `npm run dev`: run the local dev server
 - `npm run build`: must pass before any phase counts as done
 - `npm test`: run Vitest
+- `npm run test:e2e`: Playwright smoke tests against the built site, on desktop and phone sizes (run `npm run build` first; clips stream from Apple, so it needs the network)
 - `npm run songs:resolve`: turn the seed into `public/data/songs.json` and `data/review.md` via iTunes
 - `npm run songs:daily`: regenerate `public/data/daily.json`
 - `npm run art:render`: re-render the PNG icons and `public/social-preview.jpg` from `public/favicon.svg` and `scripts/art/social-card.html` (needs Playwright)

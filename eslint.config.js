@@ -7,7 +7,14 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage', 'data/.cache', 'public/data']),
+  globalIgnores([
+    'dist',
+    'coverage',
+    'data/.cache',
+    'public/data',
+    'test-results',
+    'playwright-report',
+  ]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -22,8 +29,8 @@ export default defineConfig([
     },
   },
   {
-    // Build scripts and tool configs run in Node, not the browser.
-    files: ['scripts/**/*.ts', '*.config.{js,ts}'],
+    // Build scripts, tool configs and the smoke tests run in Node, not the browser.
+    files: ['scripts/**/*.ts', '*.config.{js,ts}', 'e2e/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
   // Must stay last: turns off stylistic rules that Prettier owns.
