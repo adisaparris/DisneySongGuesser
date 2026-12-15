@@ -56,15 +56,15 @@ describe('shareText', () => {
       { kind: 'guess', text: 'Frozen Heart' },
     ]);
     const marks = roundMarks(round, song('let-it-go-2013'), songs);
-    expect(shareText(142, round, marks)).toBe('AK Songbook #142 🎵 ⬛🟨✅ (2s)');
+    expect(shareText(142, round, marks)).toBe('Disney Guessdle #142 🎵 ⬛🟨✅ (2s)');
   });
 
   it('shows a first-chapter win and a loss', () => {
     const first = finished('let-it-go-2013', 'won', 0, []);
-    expect(shareText(1, first, ['right'])).toBe('AK Songbook #1 🎵 ✅ (0.1s)');
+    expect(shareText(1, first, ['right'])).toBe('Disney Guessdle #1 🎵 ✅ (0.1s)');
     const lost = finished('let-it-go-2013', 'lost', 4, []);
     expect(shareText(9, lost, ['skip', 'wrong', 'wrong', 'skip', 'close'])).toBe(
-      'AK Songbook #9 🎵 ⬛🟥🟥⬛🟨 ❌',
+      'Disney Guessdle #9 🎵 ⬛🟥🟥⬛🟨 ❌',
     );
   });
 
@@ -76,7 +76,7 @@ describe('shareText', () => {
       roundMarks(round, song('let-it-go-2013'), songs),
       'https://example.test/#/daily',
     );
-    expect(text).toBe('AK Songbook #3 🎵 🟨✅ (0.5s)\nhttps://example.test/#/daily');
+    expect(text).toBe('Disney Guessdle #3 🎵 🟨✅ (0.5s)\nhttps://example.test/#/daily');
     expect(text).not.toMatch(/let it go|frozen/i);
   });
 });

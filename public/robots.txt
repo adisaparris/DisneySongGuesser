@@ -1,4 +1,4 @@
-# AK Songbook is unlisted: please don't crawl or index it.
+# Disney Guessdle is unlisted: please don't crawl or index it.
 #
 # Note: crawlers only read robots.txt from the root of a host. On a GitHub
 # Pages project site this file is served from /<repo-name>/robots.txt, so the

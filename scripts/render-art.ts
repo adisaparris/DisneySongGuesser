@@ -98,7 +98,7 @@ async function main(): Promise<void> {
     await page.goto(pathToFileURL(SOCIAL_HTML).href);
     const fontsLoaded = await page.evaluate(
       `document.fonts.ready.then(() =>
-        document.fonts.check('700 124px "Cinzel Variable"') &&
+        document.fonts.check('700 94px "Cinzel Variable"') &&
         document.fonts.check('italic 46px "EB Garamond Variable"'))`,
     );
     if (fontsLoaded !== true) {

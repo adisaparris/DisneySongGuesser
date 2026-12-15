@@ -1,7 +1,7 @@
 /**
- * App-wide constants. Rename the app by changing APP_NAME; keep "Disney" out of it.
+ * App-wide constants. Rename the app by changing APP_NAME.
  */
-export const APP_NAME = 'AK Songbook';
+export const APP_NAME = 'Disney Guessdle';
 
 /**
  * The reveal ladder: how many seconds of the clip each chapter plays (chapters I–V).
